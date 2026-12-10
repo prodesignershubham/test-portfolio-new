@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  /* Linear App Dark Color System */
+  --bg-canvas: #010102;
+  --bg-base: #08090a;
+
+  /* Luminance-stepped surface ladder */
+  --surface-1: #0f1011;
+  --surface-2: #141516;
+  --surface-3: #191a1b;
+  --surface-overlay: #23252a;
+
+  /* Hairline borders */
+  --border-subtle: #23252a;
+  --border-strong: #34343a;
+  --border-highlight: rgba(255, 255, 255, 0.08);
+
+  /* Text hierarchy */
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-tertiary: #8a8f98;
+  --text-muted: #62666d;
+
+  /* Linear primary brand accent */
+  --accent-primary: #5e6ad2;
+  --accent-hover: #828fff;
+  --accent-soft: rgba(94, 106, 210, 0.16);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  color-scheme: dark;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desktop 7-column layout shell modeled on the design reference */
+.profile-shell-columns {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: 88px;
+}
+
+@media (min-width: 960px) {
+  .profile-shell-columns {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      24px
+      320px
+      clamp(40px, 5vw, 112px)
+      320px
+      24px
+      minmax(240px, 1fr);
+    align-items: stretch;
+    height: 100dvh;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-bottom: 0;
+  }
+}
+
+/* Tactile Linear surface pill (nav active button, CTA pill, dock) */
+.linear-pill {
+  background: linear-gradient(180deg, #191a1e 0%, #111214 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 8px -2px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.linear-pill:hover {
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, #1f2127 0%, #151619 100%);
+}
+
+/* Folder 3D flap & fanned preview sheets */
+.folder-card .folder-sheet-1,
+.folder-card .folder-sheet-2,
+.folder-card .folder-sheet-3,
+.folder-card .folder-flap {
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.folder-card[data-active="true"] .folder-sheet-1,
+.folder-card:hover .folder-sheet-1 {
+  transform: translateY(-7px) rotate(-6deg);
+}
+
+.folder-card[data-active="true"] .folder-sheet-2,
+.folder-card:hover .folder-sheet-2 {
+  transform: translateY(-10px) rotate(1deg);
+}
+
+.folder-card[data-active="true"] .folder-sheet-3,
+.folder-card:hover .folder-sheet-3 {
+  transform: translateY(-6px) rotate(7deg);
+}
+
+.folder-card[data-active="true"] .folder-flap,
+.folder-card:hover .folder-flap {
+  transform: perspective(360px) rotateX(-16deg);
+}
+
+/* Hide horizontal scrollbar on compact timeline strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Toast entrance animation */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
