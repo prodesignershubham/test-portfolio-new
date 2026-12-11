@@ -77,8 +77,13 @@ export default function Home() {
   }, []);
 
   const handleOpenProject = (project: TimelineProject) => {
-    if (project.slug === "adchecker") {
-      router.push("/projects/adchecker");
+    if (
+      project.slug === "ai-legal-tech" ||
+      project.slug === "adchecker" ||
+      project.slug === "pupperazy" ||
+      project.slug === "realx"
+    ) {
+      router.push(`/projects/${project.slug}`);
       return;
     }
     showToast(
