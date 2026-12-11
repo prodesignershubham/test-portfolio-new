@@ -135,7 +135,7 @@ export default function Home() {
       </div>
 
       {/* Fixed Bottom Pill Dock on compact screens (< 960px) */}
-      <CompactDock onUpcomingNav={handleUpcomingNav} />
+      <CompactDock />
 
       {/* Linear-style subtle status toast for secondary pages/case studies */}
       {toast && (

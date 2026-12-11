@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import { PROFILE } from "@/data/portfolio";
 import {
@@ -9,11 +10,7 @@ import {
   MailInlineIcon,
 } from "./BrandIcons";
 
-interface CompactDockProps {
-  onUpcomingNav: (label: string) => void;
-}
-
-export function CompactDock({ onUpcomingNav }: CompactDockProps) {
+export function CompactDock() {
   return (
     <nav
       aria-label="Mobile navigation"
@@ -29,14 +26,13 @@ export function CompactDock({ onUpcomingNav }: CompactDockProps) {
           <HomeIcon className="h-4 w-4" />
         </a>
 
-        <button
-          type="button"
-          onClick={() => onUpcomingNav("About me")}
+        <Link
+          href="/about"
           aria-label="About me"
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#8a8f98] transition-colors hover:bg-[#191a1b] hover:text-[#f7f8f8]"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-[#8a8f98] transition-colors hover:bg-[#191a1b] hover:text-[#f7f8f8]"
         >
           <AboutIcon className="h-4 w-4" />
-        </button>
+        </Link>
 
         <span aria-hidden="true" className="mx-1 h-4 w-px bg-[#23252a]" />
 

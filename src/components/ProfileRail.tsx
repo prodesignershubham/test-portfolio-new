@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { PROFILE } from "@/data/portfolio";
 import {
@@ -106,13 +107,12 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
 
         {/* Bottom Utility Link Row */}
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d]">
-          <button
-            type="button"
-            onClick={() => onUpcomingNav("About me")}
-            className="cursor-pointer text-[#d0d6e0] transition-colors hover:text-[#f7f8f8]"
+          <Link
+            href="/about"
+            className="text-[#d0d6e0] transition-colors hover:text-[#f7f8f8]"
           >
             About me
-          </button>
+          </Link>
 
           <button
             type="button"

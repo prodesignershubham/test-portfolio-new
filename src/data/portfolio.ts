@@ -39,7 +39,36 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/redkarshubham/",
   website: "https://prodesignershubham.in/",
   avatar: "/avatar.jpg",
+  education:
+    "Bachelor’s Degree in Information Technology — University of Mumbai, India",
 };
+
+export const EXPERIENCES = [
+  {
+    id: "tyrannix",
+    company: "Tyrannix Pvt Ltd",
+    role: "Product Designer",
+    period: "Aug 2021 – Jan 2026",
+    focus: "Mumbai · LegalTech, FinTech, PropTech & PetCare",
+    highlights: [
+      "Redesigned an AI compliance platform (AdChecker) via usability testing and progressive disclosure, cutting user input by 80% and processing time by 70%.",
+      "Built a reusable component library and style guide replacing 20+ inconsistent UI patterns — cutting design time by 80% and rework by 70% across 10+ team members.",
+      "Delivered an internal transaction tracking tool replacing messy WhatsApp workflows, trimming transaction time by 70% and eliminating 99% of data entry errors.",
+      "Redesigned Pupperazy post-launch based on user testing — improving onboarding, provider availability toggles, and the max-2-pets appointment policy.",
+    ],
+  },
+  {
+    id: "ultranous",
+    company: "Ultranous",
+    role: "UI/UX Designer",
+    period: "Jan 2021 – Jun 2021",
+    focus: "Remote (Sweden) · AgriTech Marketplace",
+    highlights: [
+      "Collaborated with founder, PM, designer, and engineers on a web marketplace connecting farmers/producers with buyers.",
+      "Mapped 3 core workflows for product listing, buyer/seller registration, and bidding into user flows and UI.",
+    ],
+  },
+];
 
 /**
  * Chronological projects spanning 2026 down to 2021, sourced from
