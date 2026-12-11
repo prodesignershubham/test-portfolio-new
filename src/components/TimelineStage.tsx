@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import {
   TIMELINE_END_YEAR,
@@ -34,8 +35,6 @@ export function TimelineStage({
   const activeProject = projects[activeIndex] ?? projects[0];
 
   const [viewportH, setViewportH] = useState(900);
-  const [dragging, setDragging] = useState(false);
-  const sliderRef = useRef<HTMLDivElement>(null);
   const compactStripRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -69,21 +68,10 @@ export function TimelineStage({
     projects.length > 1 ? activeIndex / (projects.length - 1) : 0;
   const firstY = getProjectY(projects[0]);
   const topAnchor = TOP_PAD + firstY; // ~274px (aligned with bio header)
-  const bottomAnchor = Math.max(topAnchor + 140, Math.min(viewportH - 180, 680));
+  const bottomAnchor = Math.max(topAnchor + 140, Math.min(viewportH - 220, 620));
   const targetScreenY = topAnchor + progress * (bottomAnchor - topAnchor);
   const activeProjectY = getProjectY(activeProject);
   const trackTranslateY = targetScreenY - (TOP_PAD + activeProjectY);
-
-  const handleSliderPointer = (clientX: number) => {
-    const track = sliderRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const nearest = Math.round(ratio * (projects.length - 1));
-    if (nearest !== activeIndex) {
-      onChangeIndex(nearest);
-    }
-  };
 
   return (
     <>
@@ -155,7 +143,7 @@ export function TimelineStage({
               );
             })}
 
-            {/* Colored indicator lines & dots for each project */}
+            {/* Colored indicator lines & dots for each project (solid for case study, dashed for WIP) */}
             {projects.map((project, idx) => {
               const y = getProjectY(project);
               const isActive = idx === activeIndex;
@@ -165,22 +153,38 @@ export function TimelineStage({
                   style={{ top: `${y}px` }}
                   className="pointer-events-none absolute left-[40px] right-0 flex -translate-y-1/2 items-center"
                 >
-                  <div
-                    style={{
-                      backgroundColor: project.accent,
-                      opacity: isActive ? 0.95 : 0.35,
-                    }}
-                    className="h-px w-full transition-opacity duration-300"
-                  />
+                  {project.hasCaseStudy ? (
+                    <div
+                      style={{
+                        backgroundColor: project.accent,
+                        opacity: isActive ? 0.95 : 0.35,
+                      }}
+                      className="h-px w-full transition-opacity duration-300"
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        borderColor: project.accent,
+                        opacity: isActive ? 0.75 : 0.28,
+                      }}
+                      className="h-0 w-full border-t border-dashed transition-opacity duration-300"
+                    />
+                  )}
                   <span
                     style={{
-                      backgroundColor: project.accent,
+                      backgroundColor: project.hasCaseStudy
+                        ? project.accent
+                        : "transparent",
+                      borderColor: project.accent,
                       opacity: isActive ? 1 : 0.45,
-                      boxShadow: isActive
-                        ? `0 0 10px ${project.accent}`
-                        : "none",
+                      boxShadow:
+                        isActive && project.hasCaseStudy
+                          ? `0 0 10px ${project.accent}`
+                          : "none",
                     }}
-                    className="h-[5px] w-[5px] shrink-0 rounded-full transition-all duration-300"
+                    className={`h-[5px] w-[5px] shrink-0 rounded-full transition-all duration-300 ${
+                      project.hasCaseStudy ? "" : "border"
+                    }`}
                   />
                 </div>
               );
@@ -194,18 +198,16 @@ export function TimelineStage({
             return (
               <div
                 key={project.id}
+                data-desktop-project={idx}
                 style={{ top: `${TOP_PAD + y - 42}px` }}
-                className="absolute right-0 left-[224px] z-10 flex justify-center"
+                className="absolute right-0 left-[224px] z-20 flex justify-center"
               >
                 <FolderCard
                   project={project}
                   active={isActive}
                   onClick={() => {
-                    if (isActive) {
-                      onOpenProject(project);
-                    } else {
-                      onChangeIndex(idx);
-                    }
+                    onChangeIndex(idx);
+                    onOpenProject(project);
                   }}
                 />
               </div>
@@ -217,91 +219,91 @@ export function TimelineStage({
       {/* Column 6 spacer on desktop */}
       <div className="hidden min-[960px]:block" aria-hidden="true" />
 
-      {/* ================= DESKTOP (>= 960px): Column 7 (Case Study Pill + Scrubber) ================= */}
+      {/* ================= DESKTOP (>= 960px): Column 7 (Thumbnail Preview Only) ================= */}
       <aside
-        aria-label="Project scrubber"
+        aria-label="Active project preview"
         className="relative hidden h-dvh select-none min-[960px]:block"
       >
         <div
           style={{ top: `${targetScreenY}px` }}
-          className="absolute left-0 flex w-[236px] -translate-y-1/2 flex-col items-center transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="absolute left-0 flex w-[248px] -translate-y-1/2 flex-col transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
-          {/* Active Case Study CTA Pill */}
+          {/* Project Thumbnail Preview Card (live screen for Case Study, blueprint WIP card otherwise) */}
           <button
             type="button"
             onClick={() => onOpenProject(activeProject)}
-            className="linear-pill group inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#f7f8f8]"
+            aria-label={`Open ${activeProject.title}`}
+            className={`group w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#0f1011] p-1.5 text-left shadow-[0_20px_48px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-300 ${
+              activeProject.hasCaseStudy
+                ? "border border-[#23252a] hover:border-[#34343a]"
+                : "border border-dashed border-[#34343a] hover:border-[#4b4e5a]"
+            }`}
           >
-            <span
-              style={{
-                backgroundColor: activeProject.accent,
-                boxShadow: `0 0 9px ${activeProject.accent}`,
-              }}
-              className="h-2 w-2 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-110"
-            />
-            <span className="whitespace-nowrap">
-              {activeProject.shortTitle} Case Study
-            </span>
-            <span className="text-[#8a8f98] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f7f8f8]">
-              ↗
-            </span>
-          </button>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[9px] bg-[#141516]">
+              {activeProject.hasCaseStudy && activeProject.thumbImage ? (
+                <>
+                  <Image
+                    key={activeProject.thumbImage}
+                    src={activeProject.thumbImage}
+                    alt={activeProject.title}
+                    fill
+                    sizes="248px"
+                    className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                  <span className="pointer-events-none absolute top-2 right-2 rounded-full border border-white/10 bg-[#08090a]/80 px-2 py-0.5 font-mono text-[9.5px] text-[#f7f8f8] opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                    Case study ↗
+                  </span>
+                </>
+              ) : (
+                <div
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    backgroundSize: "16px 16px",
+                  }}
+                  className="flex h-full w-full flex-col justify-between p-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34343a] bg-[#08090a]/85 px-2 py-0.5 font-mono text-[9.5px] text-[#d0d6e0]">
+                      <span
+                        style={{ backgroundColor: activeProject.accent }}
+                        className="h-1.5 w-1.5 animate-pulse rounded-full"
+                      />
+                      Writing case study
+                    </span>
+                    <span className="font-mono text-[9.5px] text-[#62666d]">
+                      WIP
+                    </span>
+                  </div>
 
-          {/* Horizontal Range Slider Track */}
-          <div className="mt-3.5 w-full px-1">
-            <div
-              ref={sliderRef}
-              role="slider"
-              aria-label="Project timeline scrubber"
-              aria-valuemin={0}
-              aria-valuemax={projects.length - 1}
-              aria-valuenow={activeIndex}
-              aria-valuetext={`${activeProject.title} (${activeProject.dateLabel})`}
-              tabIndex={0}
-              onPointerDown={(e) => {
-                e.currentTarget.setPointerCapture(e.pointerId);
-                setDragging(true);
-                handleSliderPointer(e.clientX);
-              }}
-              onPointerMove={(e) => {
-                if (e.buttons === 1) {
-                  handleSliderPointer(e.clientX);
-                }
-              }}
-              onPointerUp={() => setDragging(false)}
-              onPointerCancel={() => setDragging(false)}
-              className="relative flex h-6 w-full cursor-pointer items-center focus:outline-none"
-            >
-              {/* End ticks & hairline rail */}
-              <div className="relative h-px w-full bg-[#23252a]">
-                <span className="absolute top-1/2 left-0 h-2 w-px -translate-y-1/2 bg-[#34343a]" />
-                <span className="absolute top-1/2 right-0 h-2 w-px -translate-y-1/2 bg-[#34343a]" />
-              </div>
+                  {/* Drafting wireframe skeleton */}
+                  <div className="space-y-1.5">
+                    <div className="h-2 w-4/5 rounded border border-dashed border-[#34343a] bg-[#191a1e]/70" />
+                    <div className="h-2 w-3/5 rounded border border-dashed border-[#2b2d35] bg-[#191a1e]/50" />
+                  </div>
 
-              {/* Tactile Linear Pill Thumb */}
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <div
+                      style={{ borderColor: `${activeProject.accent}55` }}
+                      className="h-5 rounded border border-dashed bg-[#191a1e]/60"
+                    />
+                    <div className="h-5 rounded border border-dashed border-[#2b2d35] bg-[#191a1e]/40" />
+                    <div className="h-5 rounded border border-dashed border-[#2b2d35] bg-[#191a1e]/40" />
+                  </div>
+                </div>
+              )}
+
+              {/* Subtle bottom vignette */}
               <div
-                style={{
-                  left: `calc(${progress * 100}% - ${progress * 44}px)`,
-                  borderColor: dragging
-                    ? activeProject.accent
-                    : "rgba(255, 255, 255, 0.16)",
-                  boxShadow: dragging
-                    ? `0 0 12px ${activeProject.folderGlow}, inset 0 1px 0 rgba(255,255,255,0.14)`
-                    : "0 2px 8px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.1)",
-                }}
-                className={`pointer-events-none absolute top-1/2 h-[13px] w-[44px] -translate-y-1/2 rounded-full border bg-[#16181d] transition-[left,border-color,transform] duration-200 ease-out ${
-                  dragging ? "scale-[0.97]" : ""
-                }`}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/50 to-transparent"
               />
             </div>
-          </div>
 
-          {/* Subtle metadata caption under the scrubber */}
-          <div className="mt-1.5 flex items-center gap-2 font-mono text-[11px] text-[#62666d]">
-            <span>{activeProject.dateLabel}</span>
-            <span>·</span>
-            <span>{activeProject.domain}</span>
-          </div>
+            <p className="mt-2 truncate px-1.5 pb-0.5 text-[12px] font-medium whitespace-nowrap text-[#d0d6e0] transition-colors group-hover:text-[#f7f8f8]">
+              {activeProject.subtitle}
+            </p>
+          </button>
         </div>
       </aside>
 
@@ -353,11 +355,8 @@ export function TimelineStage({
                   active={isActive}
                   compact
                   onClick={() => {
-                    if (isActive) {
-                      onOpenProject(project);
-                    } else {
-                      onChangeIndex(idx);
-                    }
+                    onChangeIndex(idx);
+                    onOpenProject(project);
                   }}
                 />
                 {/* Vertical tick & year label under each compact folder */}

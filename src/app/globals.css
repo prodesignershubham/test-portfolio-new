@@ -101,29 +101,29 @@ body {
 .folder-card .folder-sheet-3,
 .folder-card .folder-flap {
   transition:
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.3s ease,
-    opacity 0.3s ease;
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .folder-card[data-active="true"] .folder-sheet-1,
 .folder-card:hover .folder-sheet-1 {
-  transform: translateY(-7px) rotate(-6deg);
+  transform: translateY(-9px) rotate(-8deg);
 }
 
 .folder-card[data-active="true"] .folder-sheet-2,
 .folder-card:hover .folder-sheet-2 {
-  transform: translateY(-10px) rotate(1deg);
+  transform: translateY(-13px) rotate(2deg);
 }
 
 .folder-card[data-active="true"] .folder-sheet-3,
 .folder-card:hover .folder-sheet-3 {
-  transform: translateY(-6px) rotate(7deg);
+  transform: translateY(-8px) rotate(9deg);
 }
 
 .folder-card[data-active="true"] .folder-flap,
 .folder-card:hover .folder-flap {
-  transform: perspective(360px) rotateX(-16deg);
+  transform: perspective(360px) rotateX(-22deg);
 }
 
 /* Hide horizontal scrollbar on compact timeline strip */
@@ -150,4 +150,17 @@ body {
 
 .animate-toast-in {
   animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Case study breakout media container: wider than the 552px reading column */
+.cs-breakout {
+  margin-inline: -24px;
+}
+
+@media (min-width: 960px) {
+  .cs-breakout {
+    width: min(920px, calc(100vw - 64px));
+    margin-left: calc(50% - min(920px, calc(100vw - 64px)) / 2);
+    margin-right: calc(50% - min(920px, calc(100vw - 64px)) / 2);
+  }
 }

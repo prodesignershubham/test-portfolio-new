@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
+import { ProblemStoryboard } from "@/components/ProblemStoryboard";
 import { PupperazyFlowShowcase } from "@/components/PupperazyFlowShowcase";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { PROFILE } from "@/data/portfolio";
 import { PUPPERAZY_STUDY } from "@/data/pupperazy";
 
@@ -16,6 +19,8 @@ export default function PupperazyCaseStudyPage() {
 
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
+      <SmoothScroll />
+      <CaseStudyProgressDots accent="#f2994a" />
       {/* Subtle Linear top ambient sheen in Pupperazy warm amber */}
       <div
         aria-hidden="true"
@@ -65,7 +70,7 @@ export default function PupperazyCaseStudyPage() {
         </header>
 
         {/* Hero Header */}
-        <section className="mt-4 flex flex-col gap-3 min-[960px]:mt-12">
+        <section id="overview" className="mt-4 flex scroll-mt-12 flex-col gap-3 min-[960px]:mt-12">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[#62666d]">
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
@@ -106,7 +111,7 @@ export default function PupperazyCaseStudyPage() {
         </section>
 
         {/* Hero Interactive Flow Walkthrough */}
-        <div className="-mx-6 overflow-hidden border-y border-[#23252a] bg-[#0c0d10] min-[960px]:mx-0 min-[960px]:rounded-[12px] min-[960px]:border">
+        <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
           <PupperazyFlowShowcase kind="hero" />
         </div>
 
@@ -174,7 +179,7 @@ export default function PupperazyCaseStudyPage() {
         <SectionDivider />
 
         {/* Introduction */}
-        <section className="flex flex-col gap-3">
+        <section id="context" className="flex scroll-mt-12 flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Introduction
           </h2>
@@ -200,7 +205,7 @@ export default function PupperazyCaseStudyPage() {
         <SectionDivider />
 
         {/* The Problem */}
-        <section className="flex flex-col gap-5">
+        <section id="problem" className="flex scroll-mt-12 flex-col gap-5">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             The Problem
           </h2>
@@ -217,6 +222,8 @@ export default function PupperazyCaseStudyPage() {
               )
             )}
           </blockquote>
+
+          <ProblemStoryboard kind="pupperazy" />
 
           {/* Journey Steps */}
           <div className="flex flex-col gap-3">
@@ -322,7 +329,7 @@ export default function PupperazyCaseStudyPage() {
         <SectionDivider />
 
         {/* The Solution (5 Visual Walkthroughs from Figma) */}
-        <section className="flex flex-col gap-7">
+        <section id="solution" className="flex scroll-mt-12 flex-col gap-7">
           <div className="flex flex-col gap-2">
             <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
               The Solution
@@ -346,7 +353,7 @@ export default function PupperazyCaseStudyPage() {
                 {w.description}
               </p>
 
-              <div className="-mx-6 overflow-hidden border-y border-[#23252a] bg-[#0c0d10] min-[960px]:mx-0 min-[960px]:rounded-[12px] min-[960px]:border">
+              <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
                 <PupperazyFlowShowcase kind={w.flowKind} />
               </div>
 
@@ -398,7 +405,7 @@ export default function PupperazyCaseStudyPage() {
         <SectionDivider />
 
         {/* Closing */}
-        <section className="flex flex-col gap-3">
+        <section id="outcome" className="flex scroll-mt-12 flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Key Learnings &amp; Outcome ✌️
           </h2>

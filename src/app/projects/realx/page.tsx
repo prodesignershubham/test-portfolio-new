@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
+import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
+import { ProblemStoryboard } from "@/components/ProblemStoryboard";
 import { RealXFlowShowcase } from "@/components/RealXFlowShowcase";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { PROFILE } from "@/data/portfolio";
 import { REALX_STUDY } from "@/data/realx";
 
@@ -17,6 +20,8 @@ export default function RealXCaseStudyPage() {
 
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
+      <SmoothScroll />
+      <CaseStudyProgressDots accent="#38bdf8" />
       {/* Subtle Linear top ambient sheen in RealX sky-cyan */}
       <div
         aria-hidden="true"
@@ -66,7 +71,7 @@ export default function RealXCaseStudyPage() {
         </header>
 
         {/* Hero Header */}
-        <section className="mt-4 flex flex-col gap-3 min-[960px]:mt-12">
+        <section id="overview" className="mt-4 flex scroll-mt-12 flex-col gap-3 min-[960px]:mt-12">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[#62666d]">
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
@@ -107,7 +112,7 @@ export default function RealXCaseStudyPage() {
         </section>
 
         {/* Hero Interactive Flow Walkthrough */}
-        <div className="-mx-6 overflow-hidden border-y border-[#23252a] bg-[#0c0d10] min-[960px]:mx-0 min-[960px]:rounded-[12px] min-[960px]:border">
+        <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
           <RealXFlowShowcase kind="hero" />
         </div>
 
@@ -175,7 +180,7 @@ export default function RealXCaseStudyPage() {
         <SectionDivider />
 
         {/* Introduction */}
-        <section className="flex flex-col gap-3">
+        <section id="context" className="flex scroll-mt-12 flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Introduction
           </h2>
@@ -201,7 +206,7 @@ export default function RealXCaseStudyPage() {
         <SectionDivider />
 
         {/* The Problem & 8 Research Themes */}
-        <section className="flex flex-col gap-5">
+        <section id="problem" className="flex scroll-mt-12 flex-col gap-5">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             The Problem &amp; Research
           </h2>
@@ -218,6 +223,8 @@ export default function RealXCaseStudyPage() {
               )
             )}
           </blockquote>
+
+          <ProblemStoryboard kind="realx" />
 
           {/* Journey Steps */}
           <div className="flex flex-col gap-3">
@@ -324,7 +331,7 @@ export default function RealXCaseStudyPage() {
         <SectionDivider />
 
         {/* The Solution (4 Interactive Flow Walkthroughs) */}
-        <section className="flex flex-col gap-7">
+        <section id="solution" className="flex scroll-mt-12 flex-col gap-7">
           <div className="flex flex-col gap-2">
             <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
               The Solution
@@ -348,7 +355,7 @@ export default function RealXCaseStudyPage() {
                 {w.description}
               </p>
 
-              <div className="-mx-6 overflow-hidden border-y border-[#23252a] bg-[#0c0d10] min-[960px]:mx-0 min-[960px]:rounded-[12px] min-[960px]:border">
+              <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
                 <RealXFlowShowcase kind={w.flowKind} />
               </div>
 
@@ -400,7 +407,7 @@ export default function RealXCaseStudyPage() {
         <SectionDivider />
 
         {/* Closing */}
-        <section className="flex flex-col gap-3">
+        <section id="outcome" className="flex scroll-mt-12 flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Key Learnings &amp; Outcome ✌️
           </h2>

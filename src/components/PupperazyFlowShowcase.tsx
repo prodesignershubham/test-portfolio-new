@@ -332,7 +332,7 @@ export function PupperazyFlowShowcase({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-[#0c0d10] p-4 sm:h-[440px]">
+      <div className="relative flex h-[500px] w-full items-center justify-center overflow-hidden bg-[#101216] p-1 sm:h-[640px] sm:p-2">
         {/* Animated Camera Viewport over the real Figma screen as-is */}
         <div
           style={{
@@ -346,10 +346,10 @@ export function PupperazyFlowShowcase({
             key={activeStep.image}
             src={activeStep.image}
             alt={activeStep.alt}
-            width={1100}
-            height={800}
+            fill
+            sizes="(min-width: 960px) 920px, 100vw"
             priority={kind === "hero"}
-            className="h-auto max-h-[340px] w-auto rounded-lg object-contain shadow-[0_18px_48px_rgba(0,0,0,0.65)] sm:max-h-[380px]"
+            className="rounded-lg object-contain"
           />
         </div>
 

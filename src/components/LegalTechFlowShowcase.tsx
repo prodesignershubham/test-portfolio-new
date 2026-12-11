@@ -285,7 +285,7 @@ export function LegalTechFlowShowcase({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden bg-[#0c0d10] p-4 sm:h-[420px]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101216] p-1 sm:p-2">
         <div
           style={{
             transform: `scale(${activeStep.scale})`,
@@ -298,10 +298,10 @@ export function LegalTechFlowShowcase({
             key={activeStep.image}
             src={activeStep.image}
             alt={activeStep.alt}
-            width={1200}
-            height={800}
+            fill
+            sizes="(min-width: 960px) 920px, 100vw"
             priority={kind === "hero"}
-            className="h-auto max-h-[320px] w-auto rounded-lg object-contain shadow-[0_18px_48px_rgba(0,0,0,0.65)] sm:max-h-[360px]"
+            className="rounded-lg object-contain"
           />
         </div>
 

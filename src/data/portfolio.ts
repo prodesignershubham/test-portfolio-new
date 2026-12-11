@@ -24,6 +24,7 @@ export interface TimelineProject {
   folderFront: string;
   folderGlow: string;
   sheetVariant: FolderSheetVariant;
+  hasCaseStudy: boolean;
   thumbImage?: string;
   liveUrl?: string;
 }
@@ -91,6 +92,8 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #6b76e6 0%, #4b55be 55%, #37409b 100%)",
     folderGlow: "rgba(94, 106, 210, 0.35)",
     sheetVariant: "legal-ai",
+    hasCaseStudy: true,
+    thumbImage: "/projects/legaltech/ai-search.png",
   },
   {
     id: "adchecker",
@@ -108,6 +111,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #52c48c 0%, #379c6b 58%, #25734d 100%)",
     folderGlow: "rgba(76, 183, 130, 0.35)",
     sheetVariant: "adchecker",
+    hasCaseStudy: true,
     thumbImage: "/projects/adchecker/overview.webp",
     liveUrl: "https://prodesignershubham.in/adchecker/",
   },
@@ -127,6 +131,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #b39aff 0%, #8668e6 55%, #6346bd 100%)",
     folderGlow: "rgba(167, 139, 250, 0.34)",
     sheetVariant: "design-system",
+    hasCaseStudy: false,
   },
   {
     id: "ops-ledger",
@@ -144,6 +149,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #60b4ff 0%, #368be0 55%, #2266ad 100%)",
     folderGlow: "rgba(78, 167, 252, 0.35)",
     sheetVariant: "ops-ledger",
+    hasCaseStudy: false,
   },
   {
     id: "pupperazy",
@@ -161,6 +167,8 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #f7a65e 0%, #d97e32 55%, #ad5d1b 100%)",
     folderGlow: "rgba(242, 153, 74, 0.34)",
     sheetVariant: "pupperazy",
+    hasCaseStudy: true,
+    thumbImage: "/projects/pupperazy/home-services.png",
     liveUrl: "https://prodesignershubham.in/pupperazy/",
   },
   {
@@ -179,6 +187,8 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #56ccf2 0%, #2b9fd4 55%, #1b77a3 100%)",
     folderGlow: "rgba(56, 189, 248, 0.34)",
     sheetVariant: "realx",
+    hasCaseStudy: true,
+    thumbImage: "/projects/realx/landing.png",
     liveUrl: "https://prodesignershubham.in/realx/",
   },
   {
@@ -197,6 +207,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     folderFront: "linear-gradient(180deg, #4ae3cf 0%, #25b5a2 55%, #178778 100%)",
     folderGlow: "rgba(45, 212, 191, 0.34)",
     sheetVariant: "ultranous",
+    hasCaseStudy: false,
   },
 ];
 

@@ -56,11 +56,11 @@ export default function Home() {
     const handleWheel = (e: WheelEvent) => {
       if (window.innerWidth < 960) return;
       const now = Date.now();
-      if (now - wheelLockRef.current < 240) return;
+      if (now - wheelLockRef.current < 140) return;
 
       const delta =
         Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (Math.abs(delta) < 16) return;
+      if (Math.abs(delta) < 6) return;
 
       wheelLockRef.current = now;
       if (delta > 0) {
