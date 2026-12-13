@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
+import { AdCheckerVideoPlayer } from "@/components/AdCheckerVideoPlayer";
 import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
 import { ProblemStoryboard } from "@/components/ProblemStoryboard";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -21,6 +22,7 @@ export default function AdCheckerCaseStudyPage() {
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
       <SmoothScroll />
       <CaseStudyProgressDots accent="#4cb782" />
+
       {/* Subtle Linear top ambient sheen */}
       <div
         aria-hidden="true"
@@ -69,8 +71,11 @@ export default function AdCheckerCaseStudyPage() {
           </Link>
         </header>
 
-        {/* Hero Header (Quote Builder metadata + Viora clean hierarchy) */}
-        <section id="overview" className="mt-4 flex scroll-mt-12 flex-col gap-3 min-[960px]:mt-12">
+        {/* HERO */}
+        <section
+          id="overview"
+          className="mt-4 flex scroll-mt-12 flex-col gap-3 min-[960px]:mt-12"
+        >
           <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[#62666d]">
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
@@ -89,21 +94,22 @@ export default function AdCheckerCaseStudyPage() {
           </p>
         </section>
 
-        {/* Hero Video Media (breaks out wider on desktop while text stays 552px) */}
+        {/* Hero Video Media */}
         <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-          <video
+          <AdCheckerVideoPlayer
             src={s.heroVideo}
             poster={s.heroPoster}
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label={s.heroTitle}
-            className="aspect-video w-full object-cover"
+            title={s.heroTitle}
+            steps={[
+              "1. Campaign Workspace",
+              "2. Context Setup",
+              "3. Compliance Findings",
+              "4. Revision Diff",
+            ]}
           />
         </div>
 
-        {/* 4-column Details Grid (Quote Builder format) */}
+        {/* PROJECT METADATA */}
         <dl className="grid grid-cols-2 gap-4 border-y border-dashed border-[#23252a] py-4 sm:grid-cols-4">
           {s.details.map((d) => (
             <div key={d.label}>
@@ -142,19 +148,19 @@ export default function AdCheckerCaseStudyPage() {
           </div>
         </section>
 
-        {/* 30-Second Product Brief */}
+        {/* PROJECT AT A GLANCE */}
         <section className="flex flex-col gap-3">
           <p className="font-mono text-[11.5px] tracking-wider text-[#62666d] uppercase">
-            Product Brief / 30-Sec
+            Project at a glance
           </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {s.productBrief.map((item) => (
+          <div className="grid grid-cols-1 gap-3">
+            {s.atAGlance.map((item) => (
               <div
-                key={item.num}
+                key={item.title}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
               >
                 <span className="font-mono text-[11px] text-[#4cb782]">
-                  {item.num}. {item.title}
+                  {item.title}
                 </span>
                 <p className="mt-1.5 text-[13.5px] leading-[21px] text-[#8a8f98]">
                   {item.body}
@@ -166,10 +172,13 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* Introduction */}
+        {/* CONTEXT */}
         <section id="context" className="flex scroll-mt-12 flex-col gap-3">
+          <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
+            Context
+          </p>
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            Introduction
+            {s.contextHeading}
           </h2>
           {s.introParagraphs.map((p, i) => (
             <p key={i} className="text-[15px] leading-[25px] text-[#8a8f98]">
@@ -180,10 +189,13 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* My Role */}
+        {/* MY ROLE */}
         <section className="flex flex-col gap-2">
+          <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
+            My role
+          </p>
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            My Role
+            {s.roleHeading}
           </h2>
           <p className="text-[15px] leading-[25px] text-[#8a8f98]">
             {s.roleParagraph}
@@ -192,52 +204,21 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* The Problem */}
+        {/* THE PROBLEM */}
         <section id="problem" className="flex scroll-mt-12 flex-col gap-5">
-          <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            The Problem
-          </h2>
-
-          {/* Glass Callout Card (Quote Builder format) */}
-          <blockquote className="rounded-xl border border-[#23252a] bg-[#0f1011] p-5 text-[15.5px] leading-[26px] text-[#8a8f98] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            {s.problemCallout.prefix}{" "}
-            {s.problemCallout.highlights.map((part, idx) =>
-              part.highlight ? (
-                <span key={idx} className="font-medium text-[#f7f8f8]">
-                  {part.text}
-                </span>
-              ) : (
-                <span key={idx}>{part.text}</span>
-              )
-            )}
-          </blockquote>
+          <div className="flex flex-col gap-2">
+            <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
+              The problem
+            </p>
+            <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
+              {s.problemHeading}
+            </h2>
+            <p className="text-[15px] leading-[25px] text-[#8a8f98]">
+              {s.problemIntro}
+            </p>
+          </div>
 
           <ProblemStoryboard kind="adchecker" />
-
-          {/* Journey Steps */}
-          <div className="flex flex-col gap-3">
-            <p className="font-mono text-[11.5px] tracking-wider text-[#62666d] uppercase">
-              {s.journeyLabel}
-            </p>
-            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {s.journeySteps.map((step) => (
-                <li
-                  key={step.num}
-                  className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
-                >
-                  <span className="font-mono text-[11px] text-[#4cb782]">
-                    {step.num}
-                  </span>
-                  <h3 className="mt-1 text-[14px] font-medium text-[#f7f8f8]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-[20px] text-[#8a8f98]">
-                    {step.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
 
           {/* Workflow Diagram */}
           <figure className="cs-breakout flex flex-col gap-2">
@@ -268,20 +249,14 @@ export default function AdCheckerCaseStudyPage() {
                 <p className="mt-1.5 text-[14px] leading-[23px] text-[#8a8f98]">
                   {sp.body}
                 </p>
-                <p className="mt-2.5 border-t border-[#23252a] pt-2 text-[13px] text-[#d0d6e0]">
-                  <span className="font-mono text-[11px] text-[#62666d] uppercase">
-                    Impact:{" "}
-                  </span>
-                  {sp.impact}
-                </p>
               </div>
             ))}
           </div>
 
-          {/* How Might We Callout */}
+          {/* DESIGN CHALLENGE */}
           <div className="rounded-xl border border-[#4cb782]/25 bg-[#0f1011] p-5">
             <span className="font-mono text-[11px] tracking-wider text-[#4cb782] uppercase">
-              How might we
+              Design challenge
             </span>
             <p className="mt-1.5 text-[15.5px] leading-[25px] font-medium text-[#f7f8f8]">
               {s.hmwQuestion}
@@ -291,24 +266,19 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* What We Wanted to Achieve */}
+        {/* GOALS */}
         <section className="flex flex-col gap-4">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            What We Wanted to Achieve
+            Goals
           </h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="flex flex-col gap-2.5">
               <h3 className="font-mono text-[11.5px] text-[#62666d] uppercase">
                 For the business
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="list-disc space-y-2 pl-4 text-[14px] leading-[22px] text-[#8a8f98]">
                 {s.achieveBusiness.map((item) => (
-                  <li key={item.title} className="text-[14px] leading-[22px]">
-                    <span className="font-medium text-[#f7f8f8]">
-                      {item.title}
-                    </span>
-                    <span className="text-[#8a8f98]"> — {item.desc}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -317,14 +287,9 @@ export default function AdCheckerCaseStudyPage() {
               <h3 className="font-mono text-[11.5px] text-[#62666d] uppercase">
                 For users
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="list-disc space-y-2 pl-4 text-[14px] leading-[22px] text-[#8a8f98]">
                 {s.achieveUsers.map((item) => (
-                  <li key={item.title} className="text-[14px] leading-[22px]">
-                    <span className="font-medium text-[#f7f8f8]">
-                      {item.title}
-                    </span>
-                    <span className="text-[#8a8f98]"> — {item.desc}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -333,16 +298,17 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* The Solution (4 Walkthroughs) */}
+        {/* THE SOLUTION */}
         <section id="solution" className="flex scroll-mt-12 flex-col gap-7">
           <div className="flex flex-col gap-2">
+            <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
+              The solution
+            </p>
             <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-              The Solution
+              {s.solutionHeading}
             </h2>
             <p className="text-[15px] leading-[25px] text-[#8a8f98]">
-              We expanded a focused single-ad MVP into a connected campaign
-              workspace so legal teams can manage context, findings, and
-              revisions in one place.
+              {s.solutionIntro}
             </p>
           </div>
 
@@ -374,42 +340,27 @@ export default function AdCheckerCaseStudyPage() {
               </p>
 
               <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-                <video
+                <AdCheckerVideoPlayer
                   src={w.video}
                   poster={w.poster}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label={w.title}
-                  className="aspect-video w-full object-cover"
+                  title={w.title}
+                  steps={[
+                    `${w.number}. Overview`,
+                    "Key Interaction",
+                    "Review Output",
+                  ]}
                 />
               </div>
-
-              {w.bullets && (
-                <div className="mt-1 flex flex-col gap-1.5">
-                  {w.label && (
-                    <span className="font-mono text-[11px] text-[#62666d] uppercase">
-                      {w.label}
-                    </span>
-                  )}
-                  <ul className="list-disc space-y-1 pl-4 text-[14px] leading-[22px] text-[#8a8f98]">
-                    {w.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           ))}
         </section>
 
         <SectionDivider />
 
-        {/* What We Removed & Deferred */}
+        {/* SCOPE DECISIONS */}
         <section className="flex flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            What We Removed &amp; Deferred
+            Scope decisions
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {s.decisions.map((d) => (
@@ -433,10 +384,13 @@ export default function AdCheckerCaseStudyPage() {
 
         <SectionDivider />
 
-        {/* Closing */}
+        {/* HANDOFF & OUTCOME */}
         <section id="outcome" className="flex scroll-mt-12 flex-col gap-3">
+          <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
+            Handoff &amp; outcome
+          </p>
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
-            Handoff &amp; Outcome ✌️
+            {s.closingHeading}
           </h2>
           {s.closingParagraphs.map((p, i) => (
             <p key={i} className="text-[15px] leading-[25px] text-[#8a8f98]">
@@ -457,6 +411,7 @@ export default function AdCheckerCaseStudyPage() {
             >
               <span>← Back</span>
             </Link>
+
             <button
               type="button"
               onClick={() => {

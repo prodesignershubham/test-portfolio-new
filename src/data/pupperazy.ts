@@ -149,56 +149,35 @@ export const PUPPERAZY_STUDY = {
   walkthroughs: [
     {
       number: "01",
-      title: "Clear service discovery & upfront transparency",
+      title: "Booking Flow",
       description:
-        "The home screen separates Wellness & Care (home vet), Glow Up & Hygiene (grooming), and Emergency Care with upfront pricing, estimated duration, and earnable PetPoints.",
-      flowKind: "services" as const,
-      label: "What changed",
-      bullets: [
-        "Clear service categories with transparent ₹ pricing and 30–45 min estimates",
-        "Serviceable location check during onboarding to prevent failed checkouts",
-        "Dedicated emergency call banner for urgent cases",
-      ],
+        "A single, guided booking flow where pet parents choose a service, pick an available date and slot, select up to 2 pets per appointment, review transparent pricing, and confirm with UPI.",
+      video: "/projects/pupperazy/BookingFlow.mp4",
+      steps: ["Service & Slot", "Max 2 Pets", "Checkout & Confirm"],
     },
     {
       number: "02",
-      title: "Guided date, slot & provider availability",
+      title: "Medical History",
       description:
-        "Users pick a date and choose from structured Morning, Noon, Evening, and Night windows—clearly surfacing expected service time and night charges before confirming.",
-      flowKind: "slots" as const,
-      label: "Operational alignment",
-      bullets: [
-        "Morning, Noon, Evening & Night slot buckets mapped to provider capacity",
-        "Post-launch provider availability toggle to eliminate last-minute cancellations",
-        "Clear 'What's included' & 'How it works' checklist before slot selection",
-      ],
+        "Chronological medical records per pet—giving pet parents and vets instant access to past diagnoses, clinical notes, prescriptions, vitals, and upcoming follow-up dates.",
+      video: "/projects/pupperazy/MedicalHistory.mp4",
+      steps: ["Pet Switcher", "Visit Timeline", "Reports & Follow-up"],
     },
     {
       number: "03",
-      title: "Multi-pet selection with a max-2-pets guardrail",
+      title: "Point System",
       description:
-        "Multi-pet households can select saved pets (e.g., Clara, Shiro, Pedro) in one tap, constrained by a 'Max 2 pets for single appointment' policy to protect provider quality and punctuality.",
-      flowKind: "multipet" as const,
-      label: "The result",
-      bullets: [
-        "Single-flow multi-pet booking without creating duplicate appointments",
-        "Max 2 pets policy kept 90% of bookings delivered on schedule",
-        "Quick '+ Add new pet' inline option without losing booking progress",
-      ],
+        "Gamified PetPoints rewards (1 PetPoint = ₹1) earned on every booking and learning module, redeemable directly at checkout to drive repeat bookings.",
+      video: "/projects/pupperazy/PointSystem.mp4",
+      steps: ["Earn PetPoints", "Won & Spent", "Redeem at Checkout"],
     },
     {
       number: "04",
-      title: "Transparent summary, UPI checkout & confirmation",
+      title: "Learning Modules",
       description:
-        "Appointment summary breaks down taxes, platform fees, coupon discounts, and PetPoints redemption alongside a plain-language cancellation policy before UPI or card payment.",
-      flowKind: "checkout" as const,
-    },
-    {
-      number: "05",
-      title: "Health tracker & PetPoints retention loop",
-      description:
-        "Beyond booking, pet parents access chronological medical records per pet (diagnoses, vitals, prescriptions, follow-ups) and earn/redeem PetPoints (1 PetPoint = ₹1) from bookings and care guides.",
-      flowKind: "retention" as const,
+        "Curated dog and cat care guides that educate first-time pet parents on nutrition, hygiene, and preventive care while rewarding completion with PetPoints.",
+      video: "/projects/pupperazy/LearningModules.mp4",
+      steps: ["Browse Guides", "Read Module", "Earn Rewards"],
     },
   ],
   decisions: [

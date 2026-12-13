@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { AdCheckerVideoPlayer } from "@/components/AdCheckerVideoPlayer";
 import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
 import { ProblemStoryboard } from "@/components/ProblemStoryboard";
-import { PupperazyFlowShowcase } from "@/components/PupperazyFlowShowcase";
+import { PupperazyDisplayBanner } from "@/components/PupperazyDisplayBanner";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PROFILE } from "@/data/portfolio";
 import { PUPPERAZY_STUDY } from "@/data/pupperazy";
@@ -110,9 +111,9 @@ export default function PupperazyCaseStudyPage() {
           </div>
         </section>
 
-        {/* Hero Interactive Flow Walkthrough */}
-        <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-          <PupperazyFlowShowcase kind="hero" />
+        {/* Hero Product Display Banner (directly on canvas) */}
+        <div className="cs-breakout">
+          <PupperazyDisplayBanner />
         </div>
 
         {/* 4-column Details Grid */}
@@ -354,23 +355,14 @@ export default function PupperazyCaseStudyPage() {
               </p>
 
               <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-                <PupperazyFlowShowcase kind={w.flowKind} />
+                <AdCheckerVideoPlayer
+                  src={w.video}
+                  title={w.title}
+                  steps={w.steps}
+                  accent="#f2994a"
+                  panOnPlay
+                />
               </div>
-
-              {w.bullets && (
-                <div className="mt-1 flex flex-col gap-1.5">
-                  {w.label && (
-                    <span className="font-mono text-[11px] text-[#62666d] uppercase">
-                      {w.label}
-                    </span>
-                  )}
-                  <ul className="list-disc space-y-1 pl-4 text-[14px] leading-[22px] text-[#8a8f98]">
-                    {w.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           ))}
         </section>

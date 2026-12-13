@@ -219,40 +219,81 @@ export function TimelineStage({
       {/* Column 6 spacer on desktop */}
       <div className="hidden min-[960px]:block" aria-hidden="true" />
 
-      {/* ================= DESKTOP (>= 960px): Column 7 (Thumbnail Preview Only) ================= */}
+      {/* ================= DESKTOP (>= 960px): Column 7 (Creative Thumbnail Preview) ================= */}
       <aside
         aria-label="Active project preview"
         className="relative hidden h-dvh select-none min-[960px]:block"
       >
         <div
           style={{ top: `${targetScreenY}px` }}
-          className="absolute left-0 flex w-[248px] -translate-y-1/2 flex-col transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="absolute left-0 flex w-[272px] -translate-y-1/2 flex-col transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
-          {/* Project Thumbnail Preview Card (live screen for Case Study, blueprint WIP card otherwise) */}
+          {/* Project Thumbnail Preview Card */}
           <button
             type="button"
             onClick={() => onOpenProject(activeProject)}
             aria-label={`Open ${activeProject.title}`}
-            className={`group w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#0f1011] p-1.5 text-left shadow-[0_20px_48px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-300 ${
+            style={{
+              boxShadow: activeProject.hasCaseStudy
+                ? `0 24px 60px -14px ${activeProject.folderGlow}, 0 18px 40px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08)`
+                : "0 20px 48px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)",
+            }}
+            className={`group w-full cursor-pointer overflow-hidden rounded-[16px] bg-[#0f1011] p-2 text-left transition-all duration-300 hover:-translate-y-1 ${
               activeProject.hasCaseStudy
-                ? "border border-[#23252a] hover:border-[#34343a]"
+                ? "border border-[#2b2d35] hover:border-[#454854]"
                 : "border border-dashed border-[#34343a] hover:border-[#4b4e5a]"
             }`}
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[9px] bg-[#141516]">
-              {activeProject.hasCaseStudy && activeProject.thumbImage ? (
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-[#121317]">
+              {activeProject.hasCaseStudy && activeProject.id === "pupperazy" ? (
+                /* Creative 3-screen mini product display for Pupperazy */
+                <div className="relative flex h-full w-full items-center justify-center gap-2 overflow-hidden bg-[#0c0d10] px-4 pt-3">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 50% 55%, rgba(242, 153, 74, 0.22), transparent 70%)",
+                    }}
+                  />
+                  <div className="relative h-[82%] w-[30%] translate-y-2 -rotate-3 overflow-hidden rounded-md border border-white/15 bg-white shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <Image
+                      src="/projects/pupperazy/screens/banner-medical.png"
+                      alt="Pupperazy Medical History"
+                      fill
+                      sizes="80px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="relative z-10 h-[92%] w-[34%] overflow-hidden rounded-md border border-white/25 bg-white shadow-xl transition-transform duration-300 group-hover:scale-[1.05]">
+                    <Image
+                      src="/projects/pupperazy/screens/banner-home.png"
+                      alt="Pupperazy Home"
+                      fill
+                      sizes="90px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="relative h-[82%] w-[30%] translate-y-2 rotate-3 overflow-hidden rounded-md border border-white/15 bg-white shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <Image
+                      src="/projects/pupperazy/screens/banner-points.png"
+                      alt="Pupperazy PetPoints"
+                      fill
+                      sizes="80px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              ) : activeProject.hasCaseStudy && activeProject.thumbImage ? (
                 <>
                   <Image
                     key={activeProject.thumbImage}
                     src={activeProject.thumbImage}
                     alt={activeProject.title}
                     fill
-                    sizes="248px"
-                    className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    sizes="272px"
+                    className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                   />
-                  <span className="pointer-events-none absolute top-2 right-2 rounded-full border border-white/10 bg-[#08090a]/80 px-2 py-0.5 font-mono text-[9.5px] text-[#f7f8f8] opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-                    Case study ↗
-                  </span>
                 </>
               ) : (
                 <div
@@ -296,13 +337,24 @@ export function TimelineStage({
               {/* Subtle bottom vignette */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/50 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/60 to-transparent"
               />
             </div>
 
-            <p className="mt-2 truncate px-1.5 pb-0.5 text-[12px] font-medium whitespace-nowrap text-[#d0d6e0] transition-colors group-hover:text-[#f7f8f8]">
-              {activeProject.subtitle}
-            </p>
+            {/* Clean Title + Explore CTA + 1-line truncated description */}
+            <div className="mt-2.5 flex flex-col gap-0.5 px-1 pb-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-[#f7f8f8]">
+                  {activeProject.title}
+                </span>
+                <span className="shrink-0 font-mono text-[10.5px] text-[#8a8f98] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#f7f8f8]">
+                  {activeProject.hasCaseStudy ? "Explore →" : "WIP"}
+                </span>
+              </div>
+              <p className="truncate text-[11.5px] font-medium whitespace-nowrap text-[#8a8f98]">
+                {activeProject.subtitle}
+              </p>
+            </div>
           </button>
         </div>
       </aside>
