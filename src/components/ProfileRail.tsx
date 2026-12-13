@@ -114,14 +114,15 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             About me
           </Link>
 
-          <button
-            type="button"
-            onClick={() => onUpcomingNav("Resume")}
+          <a
+            href="/Shubham_Redkar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex cursor-pointer items-center gap-1.5 text-[#8a8f98] transition-colors hover:text-[#f7f8f8]"
           >
             <DownloadIcon className="h-3.5 w-3.5" />
             <span>Resume</span>
-          </button>
+          </a>
         </div>
       </div>
 
