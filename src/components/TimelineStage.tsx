@@ -392,6 +392,26 @@ export function TimelineStage({
         {/* Horizontal Folder Strip (centered padding so active folder aligns under the stem) */}
         <div
           ref={compactStripRef}
+          onScroll={() => {
+            const strip = compactStripRef.current;
+            if (!strip) return;
+            const stripCenter = strip.scrollLeft + strip.clientWidth / 2;
+            const items = strip.querySelectorAll<HTMLElement>("[data-compact-index]");
+            let closestIdx = activeIndex;
+            let minDist = Infinity;
+            items.forEach((item) => {
+              const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+              const dist = Math.abs(itemCenter - stripCenter);
+              if (dist < minDist) {
+                minDist = dist;
+                const parsed = Number(item.dataset.compactIndex);
+                if (!Number.isNaN(parsed)) closestIdx = parsed;
+              }
+            });
+            if (closestIdx !== activeIndex) {
+              onChangeIndex(closestIdx);
+            }
+          }}
           className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto px-[calc(50%-52px)] pt-3 pb-2"
         >
           {projects.map((project, idx) => {

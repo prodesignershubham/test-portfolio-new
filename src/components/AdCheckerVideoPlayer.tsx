@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface AdCheckerVideoPlayerProps {
   src: string;
@@ -19,10 +19,42 @@ export function AdCheckerVideoPlayer({
   accent = "#4cb782",
   panOnPlay = false,
 }: AdCheckerVideoPlayerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
+  const [userPaused, setUserPaused] = useState(false);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+          const video = videoRef.current;
+          if (video && !userPaused && video.paused) {
+            video.play().catch(() => {});
+            setPlaying(true);
+          }
+        } else {
+          const video = videoRef.current;
+          if (video && !video.paused) {
+            video.pause();
+            setPlaying(false);
+          }
+        }
+      },
+      { rootMargin: "450px 0px", threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [userPaused]);
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
@@ -42,9 +74,11 @@ export function AdCheckerVideoPlayer({
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play();
+      setUserPaused(false);
+      video.play().catch(() => {});
       setPlaying(true);
     } else {
+      setUserPaused(true);
       video.pause();
       setPlaying(false);
     }
@@ -65,7 +99,15 @@ export function AdCheckerVideoPlayer({
   const panY = panOnPlay ? 6 - progress * 12 : 0;
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#101216]">
+    <div ref={containerRef} className="relative w-full overflow-hidden bg-[#101216]">
+      {!isReady && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 flex items-center justify-center bg-[#101216]"
+        >
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#23252a] border-t-[#8a8f98]" />
+        </div>
+      )}
       <div
         style={
           panOnPlay
@@ -79,15 +121,19 @@ export function AdCheckerVideoPlayer({
       >
         <video
           ref={videoRef}
-          src={src}
+          src={isNearViewport ? src : undefined}
           poster={poster}
-          autoPlay
+          preload={isNearViewport ? "auto" : "none"}
+          autoPlay={isNearViewport}
           loop
           muted
           playsInline
+          onLoadedData={() => setIsReady(true)}
           onTimeUpdate={handleTimeUpdate}
           aria-label={title}
-          className="mx-auto max-h-[620px] w-full bg-[#101216] object-contain"
+          className={`mx-auto max-h-[620px] w-full bg-[#101216] object-contain transition-opacity duration-300 ${
+            isReady ? "opacity-100" : "opacity-0"
+          }`}
         />
       </div>
 
