@@ -78,315 +78,456 @@ export default function AboutPage() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col gap-12 px-6 pt-8 pb-24 min-[960px]:grid min-[960px]:grid-cols-[320px_minmax(0,1fr)] min-[960px]:gap-20 min-[960px]:px-10 min-[960px]:py-0">
-        {/* Left Sticky Rail (matches sadeghparizad.com/about) */}
-        <aside className="flex flex-col justify-between min-[960px]:sticky min-[960px]:top-0 min-[960px]:h-dvh min-[960px]:py-12">
-          <div className="flex items-center justify-between">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="linear-pill inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
-            >
-              <span>← Home</span>
-            </Link>
-          </div>
+      <div className="relative z-10 mx-auto max-w-[600px] px-6 pt-8 pb-24 min-[960px]:py-16">
+        <div className="mb-10">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="linear-pill inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
+          >
+            <span>← Home</span>
+          </Link>
+        </div>
 
-          <div className="mt-8 flex flex-col min-[960px]:my-auto">
-            <div className="flex items-center gap-4 min-[960px]:flex-col min-[960px]:items-start min-[960px]:gap-5">
-              <div className="group relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-2xl border border-[#23252a] bg-[#141516] ring-1 ring-white/[0.04] min-[960px]:h-[56px] min-[960px]:w-[56px]">
-                <Image
-                  src={PROFILE.avatar}
-                  alt={PROFILE.name}
-                  fill
-                  sizes="56px"
-                  priority
-                  className="object-cover object-top grayscale contrast-[1.08] transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0"
-                />
-              </div>
-
-              <div>
-                <p className="text-[20px] leading-[1.25] font-semibold tracking-[-0.025em] text-[#62666d] min-[960px]:text-[26px]">
-                  About
-                </p>
-                <h1 className="text-[22px] leading-[1.2] font-semibold tracking-[-0.025em] text-[#f7f8f8] min-[960px]:text-[28px]">
-                  {PROFILE.name}
-                </h1>
-              </div>
-            </div>
-
-            <p className="mt-4 font-mono text-[12.5px] text-[#62666d]">
-              {PROFILE.role} · {PROFILE.location}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d]">
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#d0d6e0] transition-colors hover:text-[#f7f8f8]"
-              >
-                LinkedIn ↗
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="transition-colors hover:text-[#f7f8f8]"
-              >
-                Email ↗
-              </a>
-              <a
-                href={`tel:${PROFILE.phone}`}
-                className="transition-colors hover:text-[#f7f8f8]"
-              >
-                +91 95942 63547
-              </a>
-            </div>
-          </div>
-
-          <div className="hidden h-9 min-[960px]:block" aria-hidden="true" />
-        </aside>
-
-        {/* Right Scrollable Narrative Column */}
-        <main className="flex max-w-[540px] flex-col gap-12 min-[960px]:py-20">
-          {/* Personal Narrative */}
+        {/* Narrative Column */}
+        <main className="flex flex-col gap-10">
+        {/* Intro */}
           <section className="space-y-4 text-[15.5px] leading-[27px] font-medium text-[#8a8f98]">
-            <p>
-              I started with a{" "}
-              <span className="text-[#d0d6e0]">
-                Bachelor’s in Information Technology
-              </span>{" "}
-              from the University of Mumbai, curious about how software works
-              under the hood — and quickly realized I cared just as much about
-              how people actually feel using it.
-            </p>
-            <p>
-              Over the last{" "}
-              <span className="text-[#d0d6e0]">5+ years</span>, I’ve gone from
-              mapping early marketplace flows for a remote team in Sweden to
-              owning end-to-end 0–1 product design at Tyrannix across{" "}
-              <span className="text-[#d0d6e0]">
-                LegalTech, FinTech, PropTech, PetCare, Media &amp; Games
+            <h2 className="text-[22px] leading-[1.3] font-semibold tracking-[-0.02em] text-[#f7f8f8]">
+              So, you want to know more about me?
+              <br />
+              <span className="text-[#8a8f98]">
+                I guess the homepage wasn’t enough. 👀
               </span>
-              .
+            </h2>
+            <p>
+              I’m <span className="text-[#d0d6e0]">Shubham Redkar</span>, a
+              Product Designer from Mumbai, an occasional photographer, a
+              regular at the gym and a full-time collector of unnecessary yet
+              fascinating information.
             </p>
+            <p>
+              I’ve spent most of my life trying to figure out how things work.
+              My career, ironically, took a little longer. 🙃
+            </p>
+            <div className="group relative overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011] pt-0">
+              <video
+                src="/about/clip.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="max-h-[340px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center opacity-0 transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="rounded-full border border-[#34343a] bg-[#08090a]/90 px-3.5 py-1.5 text-[12.5px] font-medium text-[#f7f8f8] shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
+                  still figuring it out lol xD 🙃
+                </span>
+              </div>
+            </div>
           </section>
 
-          {/* Tilted Snapshot Cards (Linear-dark polaroid motif inspired by reference) */}
+          {/* Tilted Snapshot Cards */}
           <section
-            aria-label="Design snapshots"
+            aria-label="Personal snapshots"
             className="grid grid-cols-3 gap-3 py-2 sm:gap-4"
           >
             <div className="group -rotate-3 rounded-xl border border-[#23252a] bg-[#141516] p-2 pb-3 shadow-[0_14px_30px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:rotate-0">
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#0f1011]">
                 <Image
-                  src="/projects/adchecker/overview.webp"
-                  alt="AdChecker AI Workspace"
+                  src="/about/street-art-selfie.jpg"
+                  alt="Shubham with street art"
                   fill
                   sizes="180px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <p className="mt-2 font-mono text-[10.5px] text-[#8a8f98]">
-                LegalTech AI
+                Street walks
               </p>
             </div>
 
             <div className="group z-10 translate-y-1 rotate-1 rounded-xl border border-[#34343a] bg-[#191a1b] p-2 pb-3 shadow-[0_18px_36px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:rotate-0">
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#0f1011]">
                 <Image
-                  src="/avatar.jpg"
-                  alt="Shubham Redkar"
+                  src="/about/cycling-forest.jpg"
+                  alt="Cycling in Mumbai"
                   fill
                   sizes="180px"
-                  className="object-cover object-top grayscale group-hover:grayscale-0"
+                  className="object-cover"
                 />
               </div>
               <p className="mt-2 font-mono text-[10.5px] text-[#d0d6e0]">
-                Mumbai · 5+ yrs
+                Morning rides
               </p>
             </div>
 
             <div className="group rotate-3 rounded-xl border border-[#23252a] bg-[#141516] p-2 pb-3 shadow-[0_14px_30px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:rotate-0">
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#0f1011]">
                 <Image
-                  src="/projects/realx/landing.png"
-                  alt="RealX Fractional Real Estate"
+                  src="/about/church-mumbai.jpg"
+                  alt="Mumbai architecture photography"
                   fill
                   sizes="180px"
                   className="object-cover"
                 />
               </div>
               <p className="mt-2 font-mono text-[10.5px] text-[#8a8f98]">
-                0–1 Products
+                Mumbai lens
               </p>
             </div>
           </section>
 
-          <section className="space-y-4 text-[15.5px] leading-[27px] font-medium text-[#8a8f98]">
-            <p>
-              I enjoy messy, ambiguous problems: sitting with lawyers to untangle
-              compliance workflows, turning WhatsApp-based operations into a
-              zero-error web tracker, or building a reusable component library
-              that cuts design and engineering rework by{" "}
-              <span className="text-[#d0d6e0]">70–80%</span>.
+          {/* Early Plans & Getting Into Design */}
+          <section className="space-y-4">
+            <p className="font-mono text-[11px] font-semibold tracking-wider text-[#62666d] uppercase">
+              Growing up · Career plans
             </p>
-          </section>
-
-          {/* Work Experience */}
-          <section className="flex flex-col gap-4">
-            <h2 className="font-mono text-[12px] tracking-wider text-[#62666d] uppercase">
-              Work Experience
-            </h2>
-
-            <div className="divide-y divide-[#23252a] border-y border-[#23252a]">
-              {EXPERIENCES.map((exp) => (
-                <div
-                  key={exp.id}
-                  className="group -mx-3 rounded-lg px-3 py-5 transition-colors hover:bg-[#0f1011]"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div>
-                      <h3 className="text-[15.5px] font-semibold text-[#f7f8f8]">
-                        {exp.company.replace("/", "")}
-                      </h3>
-                      <p className="text-[13.5px] text-[#8a8f98]">
-                        {exp.role} · {exp.focus}
-                      </p>
-                    </div>
-                    <span className="font-mono text-[12px] text-[#62666d] tabular-nums">
-                      {exp.period}
-                    </span>
-                  </div>
-
-                  <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[13.5px] leading-[22px] text-[#8a8f98]">
-                    {exp.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+            <div className="grid grid-cols-3 gap-2.5">
+              {/* Card 1: Left annotation */}
+              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
+                <div className="pointer-events-none absolute -top-11 -left-3 z-20 flex -rotate-6 flex-col items-start opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+                  <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#f2c94c] shadow-lg">
+                    age 8: watched too many movies
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 36 22"
+                    fill="none"
+                    className="ml-6 h-4 w-7 text-[#f2c94c]"
+                  >
+                    <path
+                      d="M3 2C12 4 22 10 29 19M29 19L22 17M29 19L28 11"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
-              ))}
+                <div className="text-[20px]">⚓</div>
+                <p className="mt-1.5 text-[13px] font-medium text-[#d0d6e0]">
+                  Join the Navy
+                </p>
+              </div>
+
+              {/* Card 2: Top-center annotation */}
+              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
+                <div className="pointer-events-none absolute -top-12 left-1/2 z-20 flex -translate-x-1/2 rotate-2 flex-col items-center opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+                  <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#a78bfa] shadow-lg">
+                    age 14: thought I had rhythm
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="h-5 w-5 text-[#a78bfa]"
+                  >
+                    <path
+                      d="M14 2C10 8 10 14 12 21M12 21L7 16M12 21L17 16"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="text-[20px]">🕺</div>
+                <p className="mt-1.5 text-[13px] font-medium text-[#d0d6e0]">
+                  Pro Dancer
+                </p>
+              </div>
+
+              {/* Card 3: Right annotation */}
+              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
+                <div className="pointer-events-none absolute -top-11 -right-3 z-20 flex rotate-6 flex-col items-end opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+                  <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#4cb782] shadow-lg">
+                    age 17: just liked taking things apart
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 36 22"
+                    fill="none"
+                    className="mr-6 h-4 w-7 text-[#4cb782]"
+                  >
+                    <path
+                      d="M33 2C24 4 14 10 7 19M7 19L14 17M7 19L8 11"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="text-[20px]">🚗</div>
+                <p className="mt-1.5 text-[13px] font-medium text-[#d0d6e0]">
+                  Car Mechanic
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#23252a] bg-[#111214] px-4 py-3 text-[13.5px]">
+              <span className="text-[#8a8f98]">
+                Did an IT degree, picked UI/UX specifically to avoid coding.
+              </span>
+              <span className="font-mono text-[12px] text-[#4cb782]">
+                Plot twist: voluntarily coding now 😭
+              </span>
             </div>
           </section>
 
-          {/* Selected Projects */}
-          <section className="flex flex-col gap-4">
-            <h2 className="font-mono text-[12px] tracking-wider text-[#62666d] uppercase">
-              Selected Projects
-            </h2>
+          {/* Self-taught & Tyrannix */}
+          <section className="space-y-4 border-t border-[#23252a] pt-8">
+            <h3 className="text-[18px] font-semibold text-[#f7f8f8]">
+              My first senior designer was YouTube. 📺
+            </h3>
+            <div className="relative grid gap-3 sm:grid-cols-3">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-5 right-8 left-8 hidden h-px bg-[#23252a] sm:block"
+              />
+              <div className="relative rounded-xl border border-[#23252a] bg-[#0f1011] p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#5e6ad2]">
+                    Chapter 01
+                  </span>
+                  <span className="text-[14px]">📺</span>
+                </div>
+                <p className="mt-2 text-[14px] font-semibold text-[#f7f8f8]">
+                  YouTube University
+                </p>
+                <p className="mt-1 text-[13px] leading-[20px] text-[#8a8f98]">
+                  Senior designer: 2x speed tutorials &amp; pure trial-and-error.
+                </p>
+              </div>
 
-            <div className="divide-y divide-[#23252a] border-y border-[#23252a]">
-              {TIMELINE_PROJECTS.map((project) => {
-                const hasCaseStudy = [
-                  "ai-legal-tech",
-                  "adchecker",
-                  "pupperazy",
-                  "realx",
-                ].includes(project.slug);
+              <div className="relative rounded-xl border border-[#23252a] bg-[#0f1011] p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#26b5ce]">
+                    2021
+                  </span>
+                  <span className="text-[14px]">🌱</span>
+                </div>
+                <p className="mt-2 text-[14px] font-semibold text-[#f7f8f8]">
+                  Ultranous · Intern
+                </p>
+                <p className="mt-1 text-[13px] leading-[20px] text-[#8a8f98]">
+                  First real team. Confidently nodded while googling terms.
+                </p>
+              </div>
 
-                const rowContent = (
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <span
-                        style={{ backgroundColor: project.accent }}
-                        className="h-2 w-2 shrink-0 rounded-full"
+              <div className="relative rounded-xl border border-[#23252a] bg-[#0f1011] p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#4cb782]">
+                    2021 – 2026
+                  </span>
+                  <span className="text-[14px]">🔥</span>
+                </div>
+                <p className="mt-2 text-[14px] font-semibold text-[#f7f8f8]">
+                  Tyrannix · Solo → Lead
+                </p>
+                <p className="mt-1 text-[13px] leading-[20px] text-[#8a8f98]">
+                  No senior, no playbook. Survived, shipped 0–1, led 2 designers.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Asking Questions */}
+          <section className="space-y-4 border-t border-[#23252a] pt-8">
+            <div className="space-y-2">
+              <h3 className="text-[18px] font-semibold text-[#f7f8f8]">
+                I ask a lot of questions.
+              </h3>
+              <p className="text-[14.5px] leading-[24px] text-[#8a8f98]">
+                You’ve probably noticed. 🧠{" "}
+                <span className="text-[#d0d6e0]">
+                  In another universe, I’m probably a{" "}
+                  <span className="group relative inline-block">
+                    <span className="cursor-default text-[#f7f8f8] underline decoration-[#5e6ad2] decoration-dotted underline-offset-4">
+                      psychologist
+                    </span>
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-[190px] -translate-x-1/2 translate-y-1 overflow-hidden rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-1.5 text-center opacity-0 shadow-[0_14px_32px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                      <img
+                        src="https://media.giphy.com/media/12XMGIWtrHBl5e/giphy.gif"
+                        alt="Michael Scott saying No No No"
+                        className="h-auto w-full rounded-lg"
                       />
-                      <div>
-                        <span className="text-[14.5px] font-medium text-[#f7f8f8]">
-                          {project.title}
-                        </span>
-                        <p className="text-[13px] text-[#8a8f98]">
-                          {project.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 font-mono text-[12px] text-[#62666d]">
-                      {project.dateLabel} {hasCaseStudy ? "↗" : ""}
-                    </span>
-                  </div>
-                );
-
-                return hasCaseStudy ? (
-                  <Link
-                    key={project.id}
-                    href={`/projects/${project.slug}`}
-                    className="-mx-3 block rounded-lg px-3 py-3.5 transition-colors hover:bg-[#0f1011]"
-                  >
-                    {rowContent}
-                  </Link>
-                ) : (
-                  <div key={project.id} className="-mx-3 px-3 py-3.5">
-                    {rowContent}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Skills & Toolbox */}
-          <section className="flex flex-col gap-4">
-            <h2 className="font-mono text-[12px] tracking-wider text-[#62666d] uppercase">
-              Skills &amp; Toolbox
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {SKILL_GROUPS.map((group) => (
-                <div
-                  key={group.category}
-                  className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
-                >
-                  <h3 className="font-mono text-[11.5px] text-[#f7f8f8]">
-                    {group.category}
-                  </h3>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-md border border-[#23252a] bg-[#141516] px-2 py-0.5 text-[12px] text-[#8a8f98]"
-                      >
-                        {item}
+                      <span className="mt-1.5 block font-mono text-[10.5px] leading-[15px] text-[#d0d6e0]">
+                        when users skip the onboarding 😅
                       </span>
-                    ))}
-                  </div>
+                    </span>
+                  </span>
+                </span>
+                . In this one, I get paid to ask people why they clicked that
+                button.
+              </p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {[
+                ["01", "Why are we building this?"],
+                ["02", "Who actually needs it?"],
+                ["03", "What problem are we solving?"],
+                ["04", "Can we make it simpler?"],
+                ["05", "What’s the smallest thing we can test?"],
+              ].map(([num, q]) => (
+                <div
+                  key={num}
+                  className="flex items-start gap-2.5 rounded-xl border border-[#23252a] bg-[#0f1011] p-3 text-[13.5px] text-[#d0d6e0]"
+                >
+                  <span className="font-mono text-[11px] text-[#5e6ad2]">
+                    {num}
+                  </span>
+                  <span>{q}</span>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Education & Certifications */}
-          <section className="flex flex-col gap-4">
-            <h2 className="font-mono text-[12px] tracking-wider text-[#62666d] uppercase">
-              Education &amp; Certifications
-            </h2>
-            <div className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4">
-              <p className="text-[14.5px] font-medium text-[#f7f8f8]">
-                {PROFILE.education}
-              </p>
-              <ul className="mt-3 space-y-2 border-t border-[#23252a] pt-3">
-                {CERTIFICATIONS.map((cert) => (
-                  <li
-                    key={cert.title}
-                    className="flex flex-wrap items-baseline justify-between gap-2 text-[13.5px]"
-                  >
-                    <span className="text-[#d0d6e0]">{cert.title}</span>
-                    <span className="font-mono text-[11.5px] text-[#62666d]">
-                      {cert.issuer}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          {/* Life beyond the canvas */}
+          <section className="space-y-4 border-t border-[#23252a] pt-8">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[18px] font-semibold text-[#f7f8f8]">
+                Life beyond the canvas.
+              </h3>
+              <span className="font-mono text-[11px] text-[#62666d]">
+                AFK mode
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "🏋️ Heavy lifting",
+                "📸 Mumbai street photography",
+                "🌌 Galaxies & human body",
+                "🧠 Human psychology",
+                "⚙️ How machines work",
+                "🎬 Sci-fi, thrillers & anime",
+                "🎧 The Weeknd · The Midnight · KK",
+              ].map((hobby) => (
+                <span
+                  key={hobby}
+                  className="rounded-full border border-[#23252a] bg-[#0f1011] px-3 py-1.5 text-[13px] text-[#d0d6e0]"
+                >
+                  {hobby}
+                </span>
+              ))}
+            </div>
+
+            {/* Personal Gallery */}
+            <div className="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-4">
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011]">
+                <Image
+                  src="/about/raspberry-pi.jpg"
+                  alt="Raspberry Pi hardware tinkering"
+                  fill
+                  sizes="150px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011]">
+                <Image
+                  src="/about/desk-anime.jpg"
+                  alt="Late night desk setup"
+                  fill
+                  sizes="150px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011]">
+                <Image
+                  src="/about/metro-cosplay.jpg"
+                  alt="Comic Con Mumbai metro ride"
+                  fill
+                  sizes="150px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011]">
+                <Image
+                  src="/about/catman.jpg"
+                  alt="Catman"
+                  fill
+                  sizes="150px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </section>
 
-          {/* Footer */}
-          <footer className="flex items-center justify-between border-t border-[#23252a] pt-6">
-            <p className="text-[14px] text-[#62666d]">
-              Mumbai, India · Open to product design roles
+          {/* Rabbit holes */}
+          <section className="space-y-4 border-t border-[#23252a] pt-8">
+            <h3 className="text-[18px] font-semibold text-[#f7f8f8]">
+              Currently down a few rabbit holes. 🐇
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "Artificial Intelligence",
+                "Creative Coding",
+                "Human Psychology",
+                "0–1 Product Building",
+              ].map((topic) => (
+                <span
+                  key={topic}
+                  className="rounded-lg border border-[#23252a] bg-[#141516] px-3 py-1.5 text-[13px] font-medium text-[#d0d6e0]"
+                >
+                  {topic}
+                </span>
+              ))}
+            </div>
+            <p className="text-[14.5px] leading-[25px] text-[#8a8f98]">
+              Exploring what happens when one designer can research, design,
+              build, and ship — and hoping to make the path easier for others
+              starting without a roadmap.
             </p>
-            <Link
-              href="/"
-              className="linear-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
-            >
-              <span>← Back to Timeline</span>
-            </Link>
-          </footer>
+          </section>
+
+          {/* Closing CTA */}
+          <section className="space-y-4 border-t border-[#23252a] pt-8 text-[15.5px] leading-[27px] font-medium text-[#8a8f98]">
+            <p className="text-[#d0d6e0]">Anyway, that’s enough about me.</p>
+            <p>
+              I’d love to hear what you’re building, what you’re curious about
+              or which rabbit hole you’ve recently fallen into.
+            </p>
+            <p className="text-[#f7f8f8]">Let’s have a conversation.</p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="linear-pill inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-[#f7f8f8]"
+              >
+                Email me ?
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="linear-pill inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
+              >
+                LinkedIn ?
+              </a>
+              <a
+                href="/Shubham_Redkar_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="linear-pill inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
+              >
+                Resume ?
+              </a>
+            </div>
+
+            <p className="pt-2 text-[14px] text-[#62666d]">
+              P.S. I’m always open to a good movie recommendation. 🍿
+            </p>
+            <div className="w-[220px] overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011] p-1.5">
+              <img
+                src="https://media.giphy.com/media/rQ5cWOkvXfoTUZLIPh/giphy.gif"
+                alt="The Office meme"
+                className="h-auto w-full rounded-lg"
+              />
+            </div>
+          </section>
         </main>
       </div>
     </div>

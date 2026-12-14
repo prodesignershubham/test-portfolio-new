@@ -25,12 +25,12 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
       <div className="flex flex-col">
         {/* Header: stacked on desktop, inline avatar + name on compact */}
         <div className="flex items-center gap-4 min-[960px]:flex-col min-[960px]:items-start min-[960px]:gap-5">
-          <div className="group relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-2xl border border-[#23252a] bg-[#141516] ring-1 ring-white/[0.04] min-[960px]:h-[56px] min-[960px]:w-[56px]">
+          <div className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#23252a] bg-[#141516] ring-1 ring-white/[0.04]">
             <Image
               src={PROFILE.avatar}
               alt={PROFILE.name}
               fill
-              sizes="56px"
+              sizes="64px"
               priority
               className="object-cover object-top grayscale contrast-[1.08] transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0"
             />
@@ -38,7 +38,10 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
 
           <div>
             <p className="text-[20px] leading-[1.25] font-semibold tracking-[-0.025em] text-[#62666d] min-[960px]:text-[26px]">
-              {PROFILE.greeting}
+              {PROFILE.greeting}{" "}
+              <span className="inline-block -translate-y-[2px] text-[18px] min-[960px]:text-[22px]">
+                👋
+              </span>
             </p>
             <h1 className="text-[22px] leading-[1.2] font-semibold tracking-[-0.025em] text-[#f7f8f8] min-[960px]:text-[28px]">
               {PROFILE.name}
@@ -46,63 +49,151 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
           </div>
         </div>
 
-        {/* 4 Concise Editorial Bio Paragraphs */}
+        {/* Editorial Bio */}
         <div className="mt-5 space-y-4 text-[14.5px] leading-[24px] font-medium text-[#8a8f98] min-[960px]:mt-6 min-[960px]:text-[15.5px] min-[960px]:leading-[27px]">
-          <p>
-            I’m a{" "}
-            <span className="text-[#d0d6e0]">Product Designer</span> with{" "}
-            <span className="text-[#d0d6e0]">5+ years</span> of experience. I
-            solve 0–1 product problems across SaaS, mobile &amp; internal tools,
-            using <FigmaBadgeIcon />{" "}
-            <span className="text-[#d0d6e0]">Figma</span>, <ClaudeBadgeIcon />{" "}
-            <span className="text-[#d0d6e0]">Claude</span> and{" "}
-            <LovableBadgeIcon />{" "}
-            <span className="text-[#d0d6e0]">Lovable</span>. I’m obsessed with{" "}
-            <span className="text-[#d0d6e0]">Design Systems</span>,{" "}
-            <span className="text-[#d0d6e0]">Progressive Disclosure</span> and{" "}
-            <span className="text-[#d0d6e0]">Clean interfaces</span>.
-          </p>
-
-          <p className="hidden min-[960px]:block">
-            I’ve worked across{" "}
-            <span className="text-[#d0d6e0]">LegalTech</span>,{" "}
-            <span className="text-[#d0d6e0]">FinTech</span>,{" "}
-            <span className="text-[#d0d6e0]">PropTech</span>,{" "}
-            <span className="text-[#d0d6e0]">PetCare</span>,{" "}
-            <span className="text-[#d0d6e0]">Media</span> &amp;{" "}
-            <span className="text-[#d0d6e0]">Games</span>, for both{" "}
-            <span className="text-[#d0d6e0]">B2B &amp; B2C</span> products.
+          <p className="text-[#d0d6e0]">
+            A <span className="text-[#f7f8f8]">Product Designer</span> from{" "}
+            <span className="text-[#f7f8f8]">Mumbai</span>
+            <br className="hidden min-[960px]:inline" />{" "}
+            with a habit of asking{" "}
+            <span className="relative inline-block text-[#f7f8f8]">
+              “why?”
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 12"
+                fill="none"
+                className="pointer-events-none absolute -bottom-1 left-0 h-[7px] w-full text-[#f2c94c]"
+              >
+                <path
+                  d="M2 8.5C18 3.5 42 2.5 62 7.5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </p>
 
           <p>
-            Recently, I’ve been bringing{" "}
-            <span className="text-[#d0d6e0]">AI</span> into my workflow and
-            shipping <span className="text-[#d0d6e0]">3 products</span> &amp;{" "}
-            <span className="text-[#d0d6e0]">100+ screens</span> from discovery
-            to delivery. <CraftBenchIcon />
+            <span className="text-[#d0d6e0]">Five years</span> into design, I
+            still get excited about{" "}
+            <span className="text-[#d0d6e0]">good conversations</span>{" "}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 18"
+              fill="none"
+              className="inline-block h-[15px] w-[17px] -translate-y-[1px] align-middle text-[#5e6ad2]"
+            >
+              <path
+                d="M10 1.5C5.03 1.5 1 4.86 1 9c0 1.76.73 3.38 1.95 4.66L1.8 16.8l3.52-1.18C6.72 16.18 8.32 16.5 10 16.5c4.97 0 9-3.36 9-7.5s-4.03-7.5-9-7.5Z"
+                fill="currentColor"
+                fillOpacity="0.22"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+              <circle cx="6.5" cy="9" r="1" fill="currentColor" />
+              <circle cx="10" cy="9" r="1" fill="currentColor" />
+              <circle cx="13.5" cy="9" r="1" fill="currentColor" />
+            </svg>
+            , learning something new, untangling complicated problems{" "}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 16"
+              fill="none"
+              className="inline-block h-[14px] w-[24px] -translate-y-[1px] align-middle text-[#a78bfa]"
+            >
+              <path
+                d="M2 10c3-6 8-7 10-2s-4 6-5 2 6-8 11-4c3 2.5 4 5 8 3"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>{" "}
+            and making things work beautifully.
           </p>
 
           <p>
-            Open to work on your product, reach me on{" "}
+            I’ve shipped <span className="text-[#d0d6e0]">0–1 products</span>{" "}
+            end to end — from early discovery to launch across{" "}
+            <span className="group relative inline-block whitespace-nowrap">
+              <span className="cursor-default text-[#d0d6e0] underline decoration-[#4a4d55] decoration-dotted underline-offset-4 transition-colors group-hover:text-[#f7f8f8] group-hover:decoration-[#5e6ad2]">
+                6 industries
+              </span>
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-max -translate-x-1/2 translate-y-1 rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-2 opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.05] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+              >
+                <span className="grid grid-cols-3 gap-1.5 text-[11px] font-medium text-[#d0d6e0]">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">⚖️</span>
+                    LegalTech
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">💳</span>
+                    FinTech
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">🏢</span>
+                    PropTech
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">🐾</span>
+                    PetCare
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">🎬</span>
+                    Media
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
+                    <span aria-hidden="true">🎮</span>
+                    Games
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-r border-b border-[#2a2d34] bg-[#131417]"
+                />
+              </span>
+            </span>
+            .
+          </p>
+
+          <p>
+            My latest rabbit holes?{" "}
+            <span className="text-[#d0d6e0]">AI</span>,{" "}
+            <span className="text-[#d0d6e0]">creative coding</span> and building
+            things <span className="text-[#d0d6e0]">beyond the canvas</span>.{" "}
+            <span className="inline-block align-middle">🐰</span>
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-[13px] text-[#8a8f98]">
+            <span className="inline-flex items-center gap-1.5 text-[#d0d6e0]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4cb782] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4cb782]" />
+              </span>
+              <span>Open to opportunities</span>
+            </span>
+            <span className="text-[#34343a]">·</span>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
+              className="inline-flex items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
             >
-              <LinkedInInlineIcon className="h-[13.5px] w-[13.5px] text-[#8a8f98]" />
+              <LinkedInInlineIcon className="h-[13.5px] w-[13.5px] translate-y-[2px] text-[#8a8f98]" />
               <span>LinkedIn</span>
-            </a>{" "}
-            or drop me an{" "}
+            </a>
+            <span className="text-[#34343a]">·</span>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
+              className="inline-flex items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
             >
-              <MailInlineIcon className="h-[13.5px] w-[13.5px] text-[#8a8f98]" />
+              <MailInlineIcon className="h-[13.5px] w-[13.5px] translate-y-[2px] text-[#8a8f98]" />
               <span>Email</span>
             </a>
-            .
-          </p>
+          </div>
         </div>
 
         {/* Bottom Utility Link Row */}

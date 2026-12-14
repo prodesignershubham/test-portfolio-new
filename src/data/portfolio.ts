@@ -31,7 +31,7 @@ export interface TimelineProject {
 
 export const PROFILE = {
   name: "Shubham Redkar",
-  greeting: "Hi, I’m",
+  greeting: "Hey, I’m",
   role: "Product Designer",
   location: "Mumbai, India",
   yearsExperience: "5+ years",
