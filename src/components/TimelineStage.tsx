@@ -78,7 +78,8 @@ export function TimelineStage({
       {/* ================= DESKTOP (>= 960px): Column 5 (Timeline Ruler + Folders) ================= */}
       <section
         aria-label="Project timeline"
-        className="relative hidden h-dvh w-[320px] overflow-hidden select-none min-[960px]:block"
+        style={{ animationDelay: "280ms" }}
+        className="home-reveal relative hidden h-dvh w-[320px] overflow-hidden select-none min-[960px]:block"
       >
         {/* Top & bottom ambient edge masks into #08090a */}
         <div
@@ -222,7 +223,8 @@ export function TimelineStage({
       {/* ================= DESKTOP (>= 960px): Column 7 (Creative Thumbnail Preview) ================= */}
       <aside
         aria-label="Active project preview"
-        className="relative hidden h-dvh select-none min-[960px]:block"
+        style={{ animationDelay: "420ms" }}
+        className="home-reveal relative hidden h-dvh select-none min-[960px]:block"
       >
         <div
           style={{ top: `${targetScreenY}px` }}
@@ -362,7 +364,8 @@ export function TimelineStage({
       {/* ================= COMPACT (< 960px): Horizontal Scrubbable Timeline ================= */}
       <section
         aria-label="Compact project timeline"
-        className="mt-2 flex flex-col items-center px-4 min-[960px]:hidden"
+        style={{ animationDelay: "280ms" }}
+        className="home-reveal mt-2 flex flex-col items-center px-4 min-[960px]:hidden"
       >
         {/* Active Case Study Pill + vertical stem above strip */}
         <div className="mb-3 flex flex-col items-center">

@@ -39,7 +39,7 @@ export const PROFILE = {
   phone: "+919594263547",
   linkedin: "https://www.linkedin.com/in/redkarshubham/",
   website: "https://prodesignershubham.in/",
-  avatar: "/avatar.jpg",
+  avatar: "/avatar.webp",
   education:
     "Bachelor’s Degree in Information Technology — University of Mumbai, India",
 };

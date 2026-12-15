@@ -24,7 +24,10 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
       {/* Vertically centered Bio Stack */}
       <div className="flex flex-col">
         {/* Header: stacked on desktop, inline avatar + name on compact */}
-        <div className="flex items-center gap-4 min-[960px]:flex-col min-[960px]:items-start min-[960px]:gap-5">
+        <div
+          style={{ animationDelay: "60ms" }}
+          className="home-reveal flex items-center gap-4 min-[960px]:flex-col min-[960px]:items-start min-[960px]:gap-5"
+        >
           <div className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#23252a] bg-[#141516] ring-1 ring-white/[0.04]">
             <Image
               src={PROFILE.avatar}
@@ -51,7 +54,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
 
         {/* Editorial Bio */}
         <div className="mt-5 space-y-4 text-[14.5px] leading-[24px] font-medium text-[#8a8f98] min-[960px]:mt-6 min-[960px]:text-[15.5px] min-[960px]:leading-[27px]">
-          <p className="text-[#d0d6e0]">
+          <p style={{ animationDelay: "140ms" }} className="home-reveal text-[#d0d6e0]">
             A <span className="text-[#f7f8f8]">Product Designer</span> from{" "}
             <span className="text-[#f7f8f8]">Mumbai</span>
             <br className="hidden min-[960px]:inline" />{" "}
@@ -74,7 +77,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             </span>
           </p>
 
-          <p>
+          <p style={{ animationDelay: "220ms" }} className="home-reveal">
             <span className="text-[#d0d6e0]">Five years</span> into design, I
             still get excited about{" "}
             <span className="text-[#d0d6e0]">good conversations</span>{" "}
@@ -113,7 +116,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             and making things work beautifully.
           </p>
 
-          <p>
+          <p style={{ animationDelay: "300ms" }} className="home-reveal">
             I’ve shipped <span className="text-[#d0d6e0]">0–1 products</span>{" "}
             end to end — from early discovery to launch across{" "}
             <span className="group relative inline-block whitespace-nowrap">
@@ -159,7 +162,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             .
           </p>
 
-          <p>
+          <p style={{ animationDelay: "380ms" }} className="home-reveal">
             My latest rabbit holes?{" "}
             <span className="text-[#d0d6e0]">AI</span>,{" "}
             <span className="text-[#d0d6e0]">creative coding</span> and building
@@ -167,7 +170,10 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             <span className="inline-block align-middle">🐰</span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-[13px] text-[#8a8f98]">
+          <div
+            style={{ animationDelay: "460ms" }}
+            className="home-reveal flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-[13px] text-[#8a8f98]"
+          >
             <span className="inline-flex items-center gap-1.5 text-[#d0d6e0]">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4cb782] opacity-60" />
@@ -197,7 +203,10 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
         </div>
 
         {/* Bottom Utility Link Row */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d]">
+        <div
+          style={{ animationDelay: "540ms" }}
+          className="home-reveal mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d]"
+        >
           <Link
             href="/about"
             className="text-[#d0d6e0] transition-colors hover:text-[#f7f8f8]"

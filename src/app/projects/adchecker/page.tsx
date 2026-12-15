@@ -9,6 +9,7 @@ import { ProblemStoryboard } from "@/components/ProblemStoryboard";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ADCHECKER_STUDY } from "@/data/adchecker";
 import { PROFILE } from "@/data/portfolio";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 function SectionDivider() {
   return <span aria-hidden="true" className="block h-px w-full bg-[#23252a]" />;
@@ -35,44 +36,30 @@ export default function AdCheckerCaseStudyPage() {
 
       {/* Centered Viora-style 552px reading column */}
       <article className="relative z-10 mx-auto flex w-full max-w-[600px] flex-col gap-7 px-6 pt-8 pb-20 min-[960px]:pt-14">
-        {/* Top Bar: Back pill (left on desktop) + Home avatar (right on desktop), reversed on mobile */}
-        <header className="flex w-full flex-row-reverse items-center justify-between min-[960px]:flex-row">
-          <Link
-            href="/"
-            aria-label="Back to portfolio"
-            className="linear-pill flex h-9 w-9 items-center justify-center rounded-full text-[#d0d6e0] hover:text-[#f7f8f8]"
+        <Link
+          href="/"
+          aria-label="Close"
+          title="Close"
+          className="linear-pill fixed top-5 right-5 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#d0d6e0] hover:text-[#f7f8f8] min-[960px]:top-7 min-[960px]:right-7"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            className="h-4 w-4"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
+            <path
+              d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="1.6"
               strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-            >
-              <path d="M9 14L4 9l5-5" />
-              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11" />
-            </svg>
-          </Link>
-
-          <Link
-            href="/"
-            aria-label="Shubham Redkar Home"
-            className="relative h-9 w-9 overflow-hidden rounded-full border border-[#23252a] bg-[#141516] ring-1 ring-white/[0.04] transition-transform hover:scale-105 min-[960px]:h-8 min-[960px]:w-8 min-[960px]:rounded-xl"
-          >
-            <Image
-              src={PROFILE.avatar}
-              alt={PROFILE.name}
-              fill
-              sizes="36px"
-              className="object-cover object-top grayscale hover:grayscale-0"
             />
-          </Link>
-        </header>
+          </svg>
+        </Link>
 
         {/* HERO */}
-        <section
+        <ScrollReveal>
+<section
           id="overview"
           className="mt-4 flex scroll-mt-12 flex-col gap-3 min-[960px]:mt-12"
         >
@@ -93,6 +80,7 @@ export default function AdCheckerCaseStudyPage() {
             {s.heroSummary}
           </p>
         </section>
+</ScrollReveal>
 
         {/* Hero Video Media */}
         <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
@@ -124,7 +112,8 @@ export default function AdCheckerCaseStudyPage() {
         </dl>
 
         {/* Projected Impact (20-participant usability study) */}
-        <section className="flex flex-col gap-2.5">
+        <ScrollReveal>
+<section className="flex flex-col gap-2.5">
           <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
             Projected Impact · 20-Participant Usability Benchmark
           </p>
@@ -147,9 +136,11 @@ export default function AdCheckerCaseStudyPage() {
             ))}
           </div>
         </section>
+</ScrollReveal>
 
         {/* PROJECT AT A GLANCE */}
-        <section className="flex flex-col gap-3">
+        <ScrollReveal>
+<section className="flex flex-col gap-3">
           <p className="font-mono text-[11.5px] tracking-wider text-[#62666d] uppercase">
             Project at a glance
           </p>
@@ -169,11 +160,13 @@ export default function AdCheckerCaseStudyPage() {
             ))}
           </div>
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* CONTEXT */}
-        <section id="context" className="flex scroll-mt-12 flex-col gap-3">
+        <ScrollReveal>
+<section id="context" className="flex scroll-mt-12 flex-col gap-3">
           <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
             Context
           </p>
@@ -186,11 +179,13 @@ export default function AdCheckerCaseStudyPage() {
             </p>
           ))}
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* MY ROLE */}
-        <section className="flex flex-col gap-2">
+        <ScrollReveal>
+<section className="flex flex-col gap-2">
           <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
             My role
           </p>
@@ -201,11 +196,13 @@ export default function AdCheckerCaseStudyPage() {
             {s.roleParagraph}
           </p>
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* THE PROBLEM */}
-        <section id="problem" className="flex scroll-mt-12 flex-col gap-5">
+        <ScrollReveal>
+<section id="problem" className="flex scroll-mt-12 flex-col gap-5">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
               The problem
@@ -263,11 +260,13 @@ export default function AdCheckerCaseStudyPage() {
             </p>
           </div>
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* GOALS */}
-        <section className="flex flex-col gap-4">
+        <ScrollReveal>
+<section className="flex flex-col gap-4">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Goals
           </h2>
@@ -295,11 +294,13 @@ export default function AdCheckerCaseStudyPage() {
             </div>
           </div>
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* THE SOLUTION */}
-        <section id="solution" className="flex scroll-mt-12 flex-col gap-7">
+        <ScrollReveal>
+<section id="solution" className="flex scroll-mt-12 flex-col gap-7">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
               The solution
@@ -354,11 +355,13 @@ export default function AdCheckerCaseStudyPage() {
             </div>
           ))}
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* SCOPE DECISIONS */}
-        <section className="flex flex-col gap-3">
+        <ScrollReveal>
+<section className="flex flex-col gap-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#f7f8f8]">
             Scope decisions
           </h2>
@@ -381,11 +384,13 @@ export default function AdCheckerCaseStudyPage() {
             ))}
           </div>
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
         {/* HANDOFF & OUTCOME */}
-        <section id="outcome" className="flex scroll-mt-12 flex-col gap-3">
+        <ScrollReveal>
+<section id="outcome" className="flex scroll-mt-12 flex-col gap-3">
           <p className="font-mono text-[11px] tracking-wider text-[#62666d] uppercase">
             Handoff &amp; outcome
           </p>
@@ -398,6 +403,7 @@ export default function AdCheckerCaseStudyPage() {
             </p>
           ))}
         </section>
+</ScrollReveal>
 
         <SectionDivider />
 
