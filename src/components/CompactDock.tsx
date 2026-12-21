@@ -4,11 +4,30 @@ import Link from "next/link";
 import React from "react";
 import { PROFILE } from "@/data/portfolio";
 import {
-  AboutIcon,
   HomeIcon,
   LinkedInInlineIcon,
   MailInlineIcon,
 } from "./BrandIcons";
+
+function AlienIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M12 2.5C7 2.5 4 6.2 4 10.6c0 4.8 4.4 9.9 8 10.9 3.6-1 8-6.1 8-10.9 0-4.4-3-8.1-8-8.1Z" />
+      <ellipse cx="9" cy="11.2" rx="1.6" ry="2.2" transform="rotate(-18 9 11.2)" fill="currentColor" stroke="none" />
+      <ellipse cx="15" cy="11.2" rx="1.6" ry="2.2" transform="rotate(18 15 11.2)" fill="currentColor" stroke="none" />
+      <path d="M10.2 16.2c.6.4 1.2.6 1.8.6s1.2-.2 1.8-.6" />
+    </svg>
+  );
+}
 
 export function CompactDock() {
   return (
@@ -31,7 +50,7 @@ export function CompactDock() {
           aria-label="About me"
           className="flex h-9 w-9 items-center justify-center rounded-full text-[#8a8f98] transition-colors hover:bg-[#191a1b] hover:text-[#f7f8f8]"
         >
-          <AboutIcon className="h-4 w-4" />
+          <AlienIcon className="h-[17px] w-[17px]" />
         </Link>
 
         <span aria-hidden="true" className="mx-1 h-4 w-px bg-[#23252a]" />
