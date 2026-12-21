@@ -22,14 +22,14 @@ export default function PupperazyCaseStudyPage() {
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
       <SmoothScroll />
-      <CaseStudyProgressDots accent="#f2994a" />
+      <CaseStudyProgressDots accent="#e890ad" />
       {/* Subtle Linear top ambient sheen in Pupperazy warm amber */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(242, 153, 74, 0.085), transparent 72%)",
+            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(232, 144, 173, 0.085), transparent 72%)",
         }}
       />
 
@@ -63,7 +63,7 @@ export default function PupperazyCaseStudyPage() {
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
                 {i > 0 && <span aria-hidden="true">·</span>}
-                <span className={i === 1 ? "text-[#f2994a]" : ""}>{item}</span>
+                <span className={i === 1 ? "text-[#e890ad]" : ""}>{item}</span>
               </React.Fragment>
             ))}
           </div>
@@ -82,7 +82,7 @@ export default function PupperazyCaseStudyPage() {
               href={s.links.linktr}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#f2994a]"
+              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#e890ad]"
             >
               Linktree ↗
             </a>
@@ -91,7 +91,7 @@ export default function PupperazyCaseStudyPage() {
               href={s.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#f2994a]"
+              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#e890ad]"
             >
               Instagram ↗
             </a>
@@ -130,7 +130,7 @@ export default function PupperazyCaseStudyPage() {
                 key={m.label}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5"
               >
-                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#f2994a] tabular-nums">
+                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#e890ad] tabular-nums">
                   {m.value}
                 </div>
                 <div className="mt-1 text-[12.5px] font-medium text-[#f7f8f8]">
@@ -157,7 +157,7 @@ export default function PupperazyCaseStudyPage() {
                 key={item.num}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
               >
-                <span className="font-mono text-[11px] text-[#f2994a]">
+                <span className="font-mono text-[11px] text-[#e890ad]">
                   {item.num}. {item.title}
                 </span>
                 <p className="mt-1.5 text-[13.5px] leading-[21px] text-[#8a8f98]">
@@ -234,7 +234,7 @@ export default function PupperazyCaseStudyPage() {
                   key={step.num}
                   className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
                 >
-                  <span className="font-mono text-[11px] text-[#f2994a]">
+                  <span className="font-mono text-[11px] text-[#e890ad]">
                     {step.num}
                   </span>
                   <h3 className="mt-1 text-[14px] font-medium text-[#f7f8f8]">
@@ -272,8 +272,8 @@ export default function PupperazyCaseStudyPage() {
           </div>
 
           {/* How Might We Callout */}
-          <div className="rounded-xl border border-[#f2994a]/25 bg-[#0f1011] p-5">
-            <span className="font-mono text-[11px] tracking-wider text-[#f2994a] uppercase">
+          <div className="rounded-xl border border-[#e890ad]/25 bg-[#0f1011] p-5">
+            <span className="font-mono text-[11px] tracking-wider text-[#e890ad] uppercase">
               How might we
             </span>
             <p className="mt-1.5 text-[15.5px] leading-[25px] font-medium text-[#f7f8f8]">
@@ -346,7 +346,7 @@ export default function PupperazyCaseStudyPage() {
           {s.walkthroughs.map((w) => (
             <div key={w.number} className="flex flex-col gap-3">
               <h3 className="text-[15.5px] font-semibold text-[#f7f8f8]">
-                <span className="mr-2 font-mono text-[13px] text-[#f2994a]">
+                <span className="mr-2 font-mono text-[13px] text-[#e890ad]">
                   {w.number}.
                 </span>
                 {w.title}
@@ -360,7 +360,7 @@ export default function PupperazyCaseStudyPage() {
                   src={w.video}
                   title={w.title}
                   steps={w.steps}
-                  accent="#f2994a"
+                  accent="#e890ad"
                   panOnPlay
                 />
               </div>
@@ -428,10 +428,10 @@ export default function PupperazyCaseStudyPage() {
             </Link>
 
             <Link
-              href="/projects/realx"
+              href="/projects/ai-legal-tech"
               className="linear-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
             >
-              <span>Next: RealX →</span>
+              <span>Next: AI Legal-tech →</span>
             </Link>
           </div>
         </footer>

@@ -1,13 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
 import { ProblemStoryboard } from "@/components/ProblemStoryboard";
-import { RealXFlowShowcase } from "@/components/RealXFlowShowcase";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { PROFILE } from "@/data/portfolio";
 import { REALX_STUDY } from "@/data/realx";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
@@ -22,14 +19,14 @@ export default function RealXCaseStudyPage() {
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
       <SmoothScroll />
-      <CaseStudyProgressDots accent="#38bdf8" />
+      <CaseStudyProgressDots accent="#34d399" />
       {/* Subtle Linear top ambient sheen in RealX sky-cyan */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(56, 189, 248, 0.085), transparent 72%)",
+            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(52, 211, 153, 0.085), transparent 72%)",
         }}
       />
 
@@ -63,7 +60,7 @@ export default function RealXCaseStudyPage() {
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
                 {i > 0 && <span aria-hidden="true">·</span>}
-                <span className={i === 1 ? "text-[#38bdf8]" : ""}>{item}</span>
+                <span className={i === 1 ? "text-[#34d399]" : ""}>{item}</span>
               </React.Fragment>
             ))}
           </div>
@@ -82,7 +79,7 @@ export default function RealXCaseStudyPage() {
               href={s.links.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#38bdf8]"
+              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#34d399]"
             >
               Official Website ↗
             </a>
@@ -91,18 +88,13 @@ export default function RealXCaseStudyPage() {
               href={s.links.prototype}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#38bdf8]"
+              className="text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#34d399]"
             >
               Website Prototype ↗
             </a>
           </div>
         </section>
 </ScrollReveal>
-
-        {/* Hero Interactive Flow Walkthrough */}
-        <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-          <RealXFlowShowcase kind="hero" />
-        </div>
 
         {/* 4-column Details Grid */}
         <dl className="grid grid-cols-2 gap-4 border-y border-dashed border-[#23252a] py-4 sm:grid-cols-4">
@@ -130,7 +122,7 @@ export default function RealXCaseStudyPage() {
                 key={m.label}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5"
               >
-                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#38bdf8] tabular-nums">
+                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#34d399] tabular-nums">
                   {m.value}
                 </div>
                 <div className="mt-1 text-[12.5px] font-medium text-[#f7f8f8]">
@@ -157,7 +149,7 @@ export default function RealXCaseStudyPage() {
                 key={item.num}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
               >
-                <span className="font-mono text-[11px] text-[#38bdf8]">
+                <span className="font-mono text-[11px] text-[#34d399]">
                   {item.num}. {item.title}
                 </span>
                 <p className="mt-1.5 text-[13.5px] leading-[21px] text-[#8a8f98]">
@@ -234,7 +226,7 @@ export default function RealXCaseStudyPage() {
                   key={step.num}
                   className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
                 >
-                  <span className="font-mono text-[11px] text-[#38bdf8]">
+                  <span className="font-mono text-[11px] text-[#34d399]">
                     {step.num}
                   </span>
                   <h3 className="mt-1 text-[14px] font-medium text-[#f7f8f8]">
@@ -273,8 +265,8 @@ export default function RealXCaseStudyPage() {
           </div>
 
           {/* How Might We Callout */}
-          <div className="rounded-xl border border-[#38bdf8]/25 bg-[#0f1011] p-5">
-            <span className="font-mono text-[11px] tracking-wider text-[#38bdf8] uppercase">
+          <div className="rounded-xl border border-[#34d399]/25 bg-[#0f1011] p-5">
+            <span className="font-mono text-[11px] tracking-wider text-[#34d399] uppercase">
               How might we
             </span>
             <p className="mt-1.5 text-[15.5px] leading-[25px] font-medium text-[#f7f8f8]">
@@ -347,7 +339,7 @@ export default function RealXCaseStudyPage() {
           {s.walkthroughs.map((w) => (
             <div key={w.number} className="flex flex-col gap-3">
               <h3 className="text-[15.5px] font-semibold text-[#f7f8f8]">
-                <span className="mr-2 font-mono text-[13px] text-[#38bdf8]">
+                <span className="mr-2 font-mono text-[13px] text-[#34d399]">
                   {w.number}.
                 </span>
                 {w.title}
@@ -356,9 +348,6 @@ export default function RealXCaseStudyPage() {
                 {w.description}
               </p>
 
-              <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-                <RealXFlowShowcase kind={w.flowKind} />
-              </div>
 
               {w.bullets && (
                 <div className="mt-1 flex flex-col gap-1.5">
@@ -437,16 +426,12 @@ export default function RealXCaseStudyPage() {
               <span>← Back</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                setNextToast(true);
-                setTimeout(() => setNextToast(false), 2600);
-              }}
+            <Link
+              href="/projects/adchecker"
               className="linear-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
             >
-              <span>Next: Ultranous →</span>
-            </button>
+              <span>Next: AdChecker →</span>
+            </Link>
           </div>
         </footer>
       </article>

@@ -1,0 +1,238 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 576,
+    "aspectRatio": "16:9",
+    "coordinateOrigin": "top-left"
+  },
+  "masters": {
+    "day": "/assets/scene/masters/scene-day-master.png",
+    "night": "/assets/scene/masters/scene-night-master.png"
+  },
+  "plates": {
+    "dayReconstructed": "/assets/scene/plates/scene-day-reconstructed.png",
+    "nightReconstructed": "/assets/scene/plates/scene-night-reconstructed.png"
+  },
+  "masks": {
+    "reconstructMaskDay": "/assets/scene/masks/reconstruct-mask-day.png",
+    "reconstructMaskNight": "/assets/scene/masks/reconstruct-mask-night.png",
+    "waterMask": "/assets/scene/masks/water-mask.png",
+    "depthMap": "/assets/scene/masks/depth-map.png",
+    "dayNightDiffMask": "/assets/scene/masks/day-night-diff-mask.png",
+    "nightEmissiveMask": "/assets/scene/masks/night-emissive-mask.png",
+    "collisionHitMaskDay": "/assets/scene/masks/collision-hit-mask-day.png",
+    "collisionHitMaskNight": "/assets/scene/masks/collision-hit-mask-night.png"
+  },
+  "maps": {
+    "waterFlowMap": "/assets/scene/maps/water-flow-map.png",
+    "causticsTile": "/assets/scene/maps/caustics-tile.png",
+    "perlinNoiseTile": "/assets/scene/maps/perlin-noise-tile.png"
+  },
+  "interactiveElements": [
+    {
+      "id": "character_day",
+      "label": "Developer (Meditating on Engawa)",
+      "timeState": "day",
+      "hitMaskRgb": [255, 0, 0],
+      "bounds": { "x": 422, "y": 152, "w": 152, "h": 218 },
+      "cropPath": "/assets/scene/crops/characters/character-day-sitting.png",
+      "rigging": "2D bone / mesh breathing + head micro-sway",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "character_night",
+      "label": "Developer (Sleeping on Futon)",
+      "timeState": "night",
+      "hitMaskRgb": [200, 0, 0],
+      "bounds": { "x": 356, "y": 174, "w": 126, "h": 112 },
+      "cropPath": "/assets/scene/crops/characters/character-night-sleeping.png",
+      "rigging": "Mesh deformation (chest/blanket breathing cycle)",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "cat_day",
+      "label": "Shark-Hoodie Cat (Sitting)",
+      "timeState": "day",
+      "hitMaskRgb": [0, 255, 0],
+      "bounds": { "x": 562, "y": 236, "w": 64, "h": 100 },
+      "cropPath": "/assets/scene/crops/characters/cat-shark-day-sitting.png",
+      "rigging": "2D skeletal/puppet rig (ears, tail, blink, bounce)",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "cat_night",
+      "label": "Shark-Hoodie Cat (Sleeping)",
+      "timeState": "night",
+      "hitMaskRgb": [0, 180, 0],
+      "bounds": { "x": 412, "y": 236, "w": 66, "h": 46 },
+      "cropPath": "/assets/scene/crops/characters/cat-shark-night-sleeping.png",
+      "rigging": "Mesh breathing + ear twitch",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "prop_phone",
+      "label": "Smartphone",
+      "timeState": "both",
+      "hitMaskRgb": [0, 0, 255],
+      "bounds": { "x": 382, "y": 348, "w": 32, "h": 26 },
+      "cropPath": "/assets/scene/crops/props/prop-phone-day.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_polaroid",
+      "label": "Instant Polaroid Camera",
+      "timeState": "both",
+      "hitMaskRgb": [0, 128, 255],
+      "bounds": { "x": 412, "y": 344, "w": 48, "h": 44 },
+      "cropPath": "/assets/scene/crops/props/prop-polaroid-day.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_glass",
+      "label": "Iced Tea Glass (Full Day / Empty Night)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 165, 0],
+      "bounds": { "x": 378, "y": 392, "w": 32, "h": 48 },
+      "cropPathDay": "/assets/scene/crops/props/prop-glass-iced-tea-day.png",
+      "cropPathNight": "/assets/scene/crops/props/prop-glass-empty-night.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_notebook_closed",
+      "label": "Closed Dark Notebook",
+      "timeState": "both",
+      "hitMaskRgb": [128, 0, 255],
+      "bounds": { "x": 410, "y": 390, "w": 58, "h": 46 },
+      "cropPath": "/assets/scene/crops/props/prop-notebook-closed-day.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_journal",
+      "label": "Sketchbook / Journal (Open Day / Closed Night)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 0, 255],
+      "bounds": { "x": 454, "y": 374, "w": 58, "h": 44 },
+      "cropPathDay": "/assets/scene/crops/props/prop-journal-open-day.png",
+      "cropPathNight": "/assets/scene/crops/props/prop-journal-closed-night.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_tablet",
+      "label": "Digital Tablet",
+      "timeState": "both",
+      "hitMaskRgb": [0, 255, 255],
+      "bounds": { "x": 506, "y": 344, "w": 62, "h": 44 },
+      "cropPath": "/assets/scene/crops/props/prop-tablet-day.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "prop_bonsai",
+      "label": "Bonsai Tree",
+      "timeState": "both",
+      "hitMaskRgb": [100, 200, 50],
+      "bounds": { "x": 176, "y": 354, "w": 102, "h": 118 },
+      "cropPath": "/assets/scene/crops/props/prop-bonsai-day.png",
+      "rigging": "Wind shader / vertex sway",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "tatami_lantern",
+      "label": "Tatami Andon Lantern",
+      "timeState": "both",
+      "hitMaskRgb": [255, 220, 0],
+      "bounds": { "x": 76, "y": 176, "w": 44, "h": 58 },
+      "cropPath": "/assets/scene/crops/environment/tatami-lantern-night-lit.png",
+      "status": "Can be extracted"
+    },
+    {
+      "id": "koi_1",
+      "label": "Koi Fish 1 (Orange/White)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 100, 100],
+      "bounds": { "x": 580, "y": 392, "w": 52, "h": 36 },
+      "cropPath": "/assets/scene/crops/wildlife/koi-1-day.png",
+      "rigging": "Procedural spine sine-wave deformation",
+      "status": "Requires external image generation"
+    },
+    {
+      "id": "koi_2",
+      "label": "Koi Fish 2 (Pale Gold)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 130, 100],
+      "bounds": { "x": 558, "y": 420, "w": 46, "h": 30 },
+      "cropPath": "/assets/scene/crops/wildlife/koi-2-day.png",
+      "rigging": "Procedural spine sine-wave deformation",
+      "status": "Requires external image generation"
+    },
+    {
+      "id": "koi_3",
+      "label": "Koi Fish 3 (Orange/White)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 160, 100],
+      "bounds": { "x": 638, "y": 398, "w": 36, "h": 40 },
+      "cropPath": "/assets/scene/crops/wildlife/koi-3-day.png",
+      "rigging": "Procedural spine sine-wave deformation",
+      "status": "Requires external image generation"
+    },
+    {
+      "id": "koi_4",
+      "label": "Koi Fish 4 (Kohaku Red/White)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 190, 100],
+      "bounds": { "x": 470, "y": 480, "w": 54, "h": 34 },
+      "cropPath": "/assets/scene/crops/wildlife/koi-4-day.png",
+      "rigging": "Procedural spine sine-wave deformation",
+      "status": "Requires external image generation"
+    },
+    {
+      "id": "koi_5",
+      "label": "Koi Fish 5 (Sanke Tricolor)",
+      "timeState": "both",
+      "hitMaskRgb": [255, 220, 100],
+      "bounds": { "x": 578, "y": 480, "w": 36, "h": 34 },
+      "cropPath": "/assets/scene/crops/wildlife/koi-5-day.png",
+      "rigging": "Procedural spine sine-wave deformation",
+      "status": "Requires external image generation"
+    },
+    {
+      "id": "turtle_1",
+      "label": "Basking Turtle (Foreground Rock)",
+      "timeState": "both",
+      "hitMaskRgb": [60, 180, 120],
+      "bounds": { "x": 710, "y": 478, "w": 58, "h": 44 },
+      "cropPath": "/assets/scene/crops/wildlife/turtle-1-rock-day.png",
+      "rigging": "Head-tuck / head-bob sprite swap or 2-bone neck rig",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "turtle_2",
+      "label": "Stream-Edge Turtle",
+      "timeState": "both",
+      "hitMaskRgb": [60, 140, 120],
+      "bounds": { "x": 468, "y": 530, "w": 38, "h": 36 },
+      "cropPath": "/assets/scene/crops/wildlife/turtle-2-edge-day.png",
+      "rigging": "Submerge / head-bob interaction",
+      "status": "Requires manual refinement"
+    },
+    {
+      "id": "waterfall_upper",
+      "label": "Upper Stream Cascade",
+      "timeState": "both",
+      "hitMaskRgb": [180, 230, 255],
+      "bounds": { "x": 658, "y": 176, "w": 110, "h": 68 },
+      "cropPath": "/assets/scene/crops/environment/waterfall-upper-day.png",
+      "rigging": "UV flow shader + foam particle emitter",
+      "status": "Can be generated programmatically"
+    },
+    {
+      "id": "waterfall_lower",
+      "label": "Lower Stream Cascade",
+      "timeState": "both",
+      "hitMaskRgb": [150, 210, 255],
+      "bounds": { "x": 774, "y": 244, "w": 84, "h": 88 },
+      "cropPath": "/assets/scene/crops/environment/waterfall-lower-day.png",
+      "rigging": "UV flow shader + foam particle emitter",
+      "status": "Can be generated programmatically"
+    }
+  ]
+}

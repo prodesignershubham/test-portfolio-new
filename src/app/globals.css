@@ -195,3 +195,48 @@ body {
 .home-reveal {
   animation: homeFadeIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@keyframes moveOutIn {
+  0% {
+    transform: translateX(0) scale(1);
+    z-index: 1;
+  }
+  50% {
+    transform: translateX(-100%) scale(1.12);
+    z-index: 10;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    z-index: 10;
+  }
+}
+
+@keyframes straightenCard {
+  50% {
+    rotate: 0deg;
+  }
+}
+
+.activity-card-active {
+  z-index: 10;
+  animation: moveOutIn 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.activity-card-straighten {
+  animation: straightenCard 0.72s ease-in-out;
+}
+
+@keyframes cardMetaReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-meta-reveal {
+  animation: cardMetaReveal 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -1,0 +1,477 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 576,
+    "coordinateOrigin": "top-left"
+  },
+  "format": "RGBA PNG; scale 2x for expression layers",
+  "status": "candidate assets; require in-motion validation",
+  "correctedLayerBounds": {
+    "character-day": {
+      "legs_pelvis": {
+        "x": 430,
+        "y": 286,
+        "w": 144,
+        "h": 84,
+        "pivot": {
+          "x": 495,
+          "y": 345
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "torso": {
+        "x": 430,
+        "y": 200,
+        "w": 96,
+        "h": 118,
+        "pivot": {
+          "x": 476,
+          "y": 308
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "arm_left": {
+        "x": 424,
+        "y": 224,
+        "w": 78,
+        "h": 134,
+        "pivot": {
+          "x": 442,
+          "y": 238
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "arm_right": {
+        "x": 488,
+        "y": 218,
+        "w": 50,
+        "h": 138,
+        "pivot": {
+          "x": 506,
+          "y": 232
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "head_neck": {
+        "x": 442,
+        "y": 152,
+        "w": 58,
+        "h": 72,
+        "pivot": {
+          "x": 476,
+          "y": 214
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      }
+    },
+    "character-night": {
+      "torso_blanket": {
+        "x": 356,
+        "y": 186,
+        "w": 80,
+        "h": 100,
+        "pivot": {
+          "x": 394,
+          "y": 242
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "arm_sleeping": {
+        "x": 392,
+        "y": 198,
+        "w": 54,
+        "h": 46,
+        "pivot": {
+          "x": 406,
+          "y": 214
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "head_sleeping": {
+        "x": 396,
+        "y": 174,
+        "w": 56,
+        "h": 54,
+        "pivot": {
+          "x": 416,
+          "y": 206
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      }
+    },
+    "cat-day": {
+      "body_paws": {
+        "x": 580,
+        "y": 282,
+        "w": 44,
+        "h": 54,
+        "pivot": {
+          "x": 600,
+          "y": 328
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "tail": {
+        "x": 604,
+        "y": 310,
+        "w": 22,
+        "h": 26,
+        "pivot": {
+          "x": 612,
+          "y": 326
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "head_hoodie": {
+        "x": 566,
+        "y": 244,
+        "w": 60,
+        "h": 56,
+        "pivot": {
+          "x": 598,
+          "y": 290
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "dorsal_fin": {
+        "x": 594,
+        "y": 236,
+        "w": 22,
+        "h": 22,
+        "pivot": {
+          "x": 604,
+          "y": 250
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      }
+    },
+    "cat-night": {
+      "body_tail_curled": {
+        "x": 432,
+        "y": 244,
+        "w": 46,
+        "h": 38,
+        "pivot": {
+          "x": 454,
+          "y": 266
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      },
+      "head_hoodie_sleeping": {
+        "x": 412,
+        "y": 236,
+        "w": 40,
+        "h": 44,
+        "pivot": {
+          "x": 432,
+          "y": 262
+        },
+        "note": "opaque RGB overlap matches original entity cutout exactly; pivot unchanged"
+      }
+    }
+  },
+  "expressions": [
+    {
+      "entity": "character-day",
+      "part": "head_neck",
+      "id": "expr-eyes-open-smile",
+      "path": "rigs/character-day/expressions/expr-eyes-open-smile.png",
+      "overlayPath": "rigs/character-day/overlays/expr-eyes-open-smile-overlay.png",
+      "size": [
+        116,
+        144
+      ],
+      "anchor": {
+        "x": 442,
+        "y": 152
+      },
+      "renderSize": [
+        58,
+        72
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Only eye regions are changed. The original closed-mouth smile remains unchanged."
+    },
+    {
+      "entity": "character-day",
+      "part": "head_neck",
+      "id": "expr-half-blink",
+      "path": "rigs/character-day/expressions/expr-half-blink.png",
+      "overlayPath": "rigs/character-day/overlays/expr-half-blink-overlay.png",
+      "size": [
+        116,
+        144
+      ],
+      "anchor": {
+        "x": 442,
+        "y": 152
+      },
+      "renderSize": [
+        58,
+        72
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Use closed original as endpoint, not regenerated closed head."
+    },
+    {
+      "entity": "cat-day",
+      "part": "head_hoodie",
+      "id": "expr-blink",
+      "path": "rigs/cat-day/expressions/expr-blink.png",
+      "overlayPath": "rigs/cat-day/overlays/expr-blink-overlay.png",
+      "size": [
+        120,
+        112
+      ],
+      "anchor": {
+        "x": 566,
+        "y": 244
+      },
+      "renderSize": [
+        60,
+        56
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Closed eye blink; original muzzle retained."
+    },
+    {
+      "entity": "cat-day",
+      "part": "head_hoodie",
+      "id": "expr-purr-happy",
+      "path": "rigs/cat-day/expressions/expr-purr-happy.png",
+      "overlayPath": "rigs/cat-day/overlays/expr-purr-happy-overlay.png",
+      "size": [
+        120,
+        112
+      ],
+      "anchor": {
+        "x": 566,
+        "y": 244
+      },
+      "renderSize": [
+        60,
+        56
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Happy closed eyes; no blush added to preserve markings."
+    },
+    {
+      "entity": "cat-day",
+      "part": "head_hoodie",
+      "id": "expr-meow-open",
+      "path": "rigs/cat-day/expressions/expr-meow-open.png",
+      "overlayPath": "rigs/cat-day/overlays/expr-meow-open-overlay.png",
+      "size": [
+        120,
+        112
+      ],
+      "anchor": {
+        "x": 566,
+        "y": 244
+      },
+      "renderSize": [
+        60,
+        56
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Original eyes retained; mouth only."
+    },
+    {
+      "entity": "cat-day",
+      "part": "head_hoodie",
+      "id": "expr-yawn",
+      "path": "rigs/cat-day/expressions/expr-yawn.png",
+      "overlayPath": "rigs/cat-day/overlays/expr-yawn-overlay.png",
+      "size": [
+        120,
+        112
+      ],
+      "anchor": {
+        "x": 566,
+        "y": 244
+      },
+      "renderSize": [
+        60,
+        56
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "Closed eyes and open mouth. Small aperture limited to original muzzle."
+    },
+    {
+      "entity": "cat-night",
+      "part": "head_hoodie_sleeping",
+      "id": "expr-sleepy-peek",
+      "path": "rigs/cat-night/expressions/expr-sleepy-peek.png",
+      "overlayPath": "rigs/cat-night/overlays/expr-sleepy-peek-overlay.png",
+      "size": [
+        80,
+        88
+      ],
+      "anchor": {
+        "x": 412,
+        "y": 236
+      },
+      "renderSize": [
+        40,
+        44
+      ],
+      "status": "candidate; identity preserved outside feature masks; visual motion test required",
+      "notes": "One eye only, sleepy peek. The atlas was front-facing; use only after night lighting/angle validation."
+    }
+  ],
+  "anatomy": [
+    {
+      "entity": "character-day",
+      "id": "neck-collarbone-patch",
+      "path": "rigs/character-day/anatomy-candidates/neck-collarbone-patch.png",
+      "size": [
+        64,
+        64
+      ],
+      "status": "unregistered candidate",
+      "notes": "Different neckline and necklace geometry; blend behind chin only. Never replace the original visible collar. No exact pivot or hidden geometry available.",
+      "atlasCrop": [
+        867,
+        511,
+        1002,
+        620
+      ]
+    },
+    {
+      "entity": "character-day",
+      "id": "underarm-torso-side-left",
+      "path": "rigs/character-day/anatomy-candidates/underarm-torso-side-left.png",
+      "size": [
+        128,
+        128
+      ],
+      "status": "unregistered candidate",
+      "notes": "Texture only; cannot establish exact hidden under-arm geometry from atlas. Rig as hidden underlay after fitting original shirt folds.",
+      "atlasCrop": [
+        1042,
+        506,
+        1170,
+        621
+      ]
+    },
+    {
+      "entity": "character-day",
+      "id": "underarm-torso-side-right",
+      "path": "rigs/character-day/anatomy-candidates/underarm-torso-side-right.png",
+      "size": [
+        128,
+        128
+      ],
+      "status": "unregistered candidate",
+      "notes": "Texture only; cannot establish exact hidden under-arm geometry.",
+      "atlasCrop": [
+        1204,
+        506,
+        1335,
+        621
+      ]
+    },
+    {
+      "entity": "cat-day",
+      "id": "tail-extended",
+      "path": "rigs/cat-day/anatomy-candidates/tail-extended.png",
+      "size": [
+        64,
+        64
+      ],
+      "status": "unregistered candidate",
+      "notes": "Base at left, tip at right. Candidate full-tail texture for spline rig; attach behind body using existing tail pivot, not as replacement until scale and occlusion verified.",
+      "atlasCrop": [
+        36,
+        748,
+        180,
+        802
+      ]
+    },
+    {
+      "entity": "cat-day",
+      "id": "paw-raised",
+      "path": "rigs/cat-day/anatomy-candidates/paw-raised.png",
+      "size": [
+        48,
+        48
+      ],
+      "status": "reference only \u2014 blocked",
+      "notes": "Atlas depicts underside of a detached paw without continuous foreleg. Not adequate for a believable raised-paw rig.",
+      "atlasCrop": [
+        950,
+        747,
+        1009,
+        793
+      ]
+    },
+    {
+      "entity": "character-day",
+      "id": "hidden-shin-foot-tips",
+      "path": "rigs/character-day/anatomy-candidates/hidden-shin-foot-tips.png",
+      "size": [
+        128,
+        96
+      ],
+      "status": "reference only \u2014 blocked",
+      "notes": "Atlas lacks continuous charcoal trousers / ankles and exact seated perspective. Keep legs stationary; do not insert this asset.",
+      "atlasCrop": [
+        1367,
+        514,
+        1519,
+        617
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "id": "expr-eyes-open-smile",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 786,
+      "totalPixels": 16704
+    },
+    {
+      "id": "expr-half-blink",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 786,
+      "totalPixels": 16704
+    },
+    {
+      "id": "expr-blink",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 1576,
+      "totalPixels": 13440
+    },
+    {
+      "id": "expr-purr-happy",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 1576,
+      "totalPixels": 13440
+    },
+    {
+      "id": "expr-meow-open",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 392,
+      "totalPixels": 13440
+    },
+    {
+      "id": "expr-yawn",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 1882,
+      "totalPixels": 13440
+    },
+    {
+      "id": "expr-sleepy-peek",
+      "alphaIdenticalToBase": true,
+      "untouchedPixelsIdentical": true,
+      "overlayPixels": 250,
+      "totalPixels": 7040
+    }
+  ]
+}

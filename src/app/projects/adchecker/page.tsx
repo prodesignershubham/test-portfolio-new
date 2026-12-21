@@ -22,7 +22,7 @@ export default function AdCheckerCaseStudyPage() {
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
       <SmoothScroll />
-      <CaseStudyProgressDots accent="#4cb782" />
+      <CaseStudyProgressDots accent="#56b6c2" />
 
       {/* Subtle Linear top ambient sheen */}
       <div
@@ -30,7 +30,7 @@ export default function AdCheckerCaseStudyPage() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(76, 183, 130, 0.08), transparent 72%)",
+            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(86, 182, 194, 0.08), transparent 72%)",
         }}
       />
 
@@ -67,7 +67,7 @@ export default function AdCheckerCaseStudyPage() {
             {s.kicker.map((item, i) => (
               <React.Fragment key={item}>
                 {i > 0 && <span aria-hidden="true">·</span>}
-                <span className={i === 1 ? "text-[#4cb782]" : ""}>{item}</span>
+                <span className={i === 1 ? "text-[#56b6c2]" : ""}>{item}</span>
               </React.Fragment>
             ))}
           </div>
@@ -123,7 +123,7 @@ export default function AdCheckerCaseStudyPage() {
                 key={m.label}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5"
               >
-                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#4cb782] tabular-nums">
+                <div className="font-mono text-[20px] font-semibold tracking-tight text-[#56b6c2] tabular-nums">
                   {m.value}
                 </div>
                 <div className="mt-1 text-[12.5px] font-medium text-[#f7f8f8]">
@@ -150,7 +150,7 @@ export default function AdCheckerCaseStudyPage() {
                 key={item.title}
                 className="rounded-xl border border-[#23252a] bg-[#0f1011] p-4"
               >
-                <span className="font-mono text-[11px] text-[#4cb782]">
+                <span className="font-mono text-[11px] text-[#56b6c2]">
                   {item.title}
                 </span>
                 <p className="mt-1.5 text-[13.5px] leading-[21px] text-[#8a8f98]">
@@ -251,8 +251,8 @@ export default function AdCheckerCaseStudyPage() {
           </div>
 
           {/* DESIGN CHALLENGE */}
-          <div className="rounded-xl border border-[#4cb782]/25 bg-[#0f1011] p-5">
-            <span className="font-mono text-[11px] tracking-wider text-[#4cb782] uppercase">
+          <div className="rounded-xl border border-[#56b6c2]/25 bg-[#0f1011] p-5">
+            <span className="font-mono text-[11px] tracking-wider text-[#56b6c2] uppercase">
               Design challenge
             </span>
             <p className="mt-1.5 text-[15.5px] leading-[25px] font-medium text-[#f7f8f8]">
@@ -331,7 +331,7 @@ export default function AdCheckerCaseStudyPage() {
           {s.walkthroughs.map((w) => (
             <div key={w.number} className="flex flex-col gap-3">
               <h3 className="text-[15.5px] font-semibold text-[#f7f8f8]">
-                <span className="mr-2 font-mono text-[13px] text-[#4cb782]">
+                <span className="mr-2 font-mono text-[13px] text-[#56b6c2]">
                   {w.number}.
                 </span>
                 {w.title}
@@ -418,16 +418,12 @@ export default function AdCheckerCaseStudyPage() {
               <span>← Back</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                setNextToast(true);
-                setTimeout(() => setNextToast(false), 2600);
-              }}
+            <Link
+              href="/projects/pupperazy"
               className="linear-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
             >
-              <span>Next: Design System →</span>
-            </button>
+              <span>Next: Pupperazy →</span>
+            </Link>
           </div>
         </footer>
       </article>

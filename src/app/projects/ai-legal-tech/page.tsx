@@ -1,14 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { CaseStudyProgressDots } from "@/components/CaseStudyProgressDots";
-import { LegalTechFlowShowcase } from "@/components/LegalTechFlowShowcase";
 import { ProblemStoryboard } from "@/components/ProblemStoryboard";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { LEGALTECH_STUDY } from "@/data/legaltech";
-import { PROFILE } from "@/data/portfolio";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 function SectionDivider() {
@@ -21,14 +18,14 @@ export default function LegalTechCaseStudyPage() {
   return (
     <div className="min-h-dvh w-full bg-[#08090a] text-[#8a8f98]">
       <SmoothScroll />
-      <CaseStudyProgressDots accent="#5e6ad2" />
+      <CaseStudyProgressDots accent="#9b87f5" />
       {/* Subtle Linear top ambient sheen in Linear Indigo */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(94, 106, 210, 0.1), transparent 72%)",
+            "radial-gradient(ellipse 65% 42% at 50% -12%, rgba(155, 135, 245, 0.1), transparent 72%)",
         }}
       />
 
@@ -76,11 +73,6 @@ export default function LegalTechCaseStudyPage() {
           </p>
         </section>
 </ScrollReveal>
-
-        {/* Hero Interactive Flow Walkthrough */}
-        <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-          <LegalTechFlowShowcase kind="hero" />
-        </div>
 
         {/* 4-column Details Grid */}
         <dl className="grid grid-cols-2 gap-4 border-y border-dashed border-[#23252a] py-4 sm:grid-cols-4">
@@ -250,7 +242,7 @@ export default function LegalTechCaseStudyPage() {
           </div>
 
           {/* How Might We Callout */}
-          <div className="rounded-xl border border-[#5e6ad2]/30 bg-[#0f1011] p-5">
+          <div className="rounded-xl border border-[#9b87f5]/30 bg-[#0f1011] p-5">
             <span className="font-mono text-[11px] tracking-wider text-[#828fff] uppercase">
               How might we
             </span>
@@ -333,9 +325,6 @@ export default function LegalTechCaseStudyPage() {
                 {w.description}
               </p>
 
-              <div className="cs-breakout overflow-hidden border-y border-[#34343a] bg-[#101216] shadow-[0_24px_64px_rgba(0,0,0,0.65)] min-[960px]:rounded-[14px] min-[960px]:border">
-                <LegalTechFlowShowcase kind={w.flowKind} />
-              </div>
 
               {w.bullets && (
                 <div className="mt-1 flex flex-col gap-1.5">
@@ -415,10 +404,10 @@ export default function LegalTechCaseStudyPage() {
             </Link>
 
             <Link
-              href="/projects/adchecker"
+              href="/projects/realx"
               className="linear-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"
             >
-              <span>Next: AdChecker →</span>
+              <span>Next: RealX →</span>
             </Link>
           </div>
         </footer>

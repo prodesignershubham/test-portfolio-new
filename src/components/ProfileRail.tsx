@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 import {
   ClaudeBadgeIcon,
@@ -19,6 +19,7 @@ interface ProfileRailProps {
 }
 
 export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
+  const [industriesOpen, setIndustriesOpen] = useState(false);
   return (
     <aside className="flex flex-col justify-center px-6 pt-8 pb-6 min-[960px]:h-dvh min-[960px]:px-0 min-[960px]:py-12">
       {/* Vertically centered Bio Stack */}
@@ -119,13 +120,21 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
           <p style={{ animationDelay: "300ms" }} className="home-reveal">
             I’ve shipped <span className="text-[#d0d6e0]">0–1 products</span>{" "}
             end to end — from early discovery to launch across{" "}
-            <span className="group relative inline-block whitespace-nowrap">
-              <span className="cursor-default text-[#d0d6e0] underline decoration-[#4a4d55] decoration-dotted underline-offset-4 transition-colors group-hover:text-[#f7f8f8] group-hover:decoration-[#5e6ad2]">
-                6 industries
+            <span
+              className="group relative inline-block whitespace-nowrap"
+              onClick={() => setIndustriesOpen((prev) => !prev)}
+            >
+              <span className="inline-flex cursor-help items-center gap-1 rounded-md border border-[#5e6ad2]/40 bg-[#5e6ad2]/10 px-1.5 py-0.5 text-[13.5px] leading-[1.3] text-[#d6daff] transition-all duration-200 group-hover:border-[#8b95ff]/80 group-hover:bg-[#5e6ad2]/22 group-hover:text-white">
+                <span>6 industries</span>
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#8b95ff]" />
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-max -translate-x-1/2 translate-y-1 rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-2 opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.05] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                className={`pointer-events-none absolute bottom-full right-0 z-50 mb-2.5 w-max rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-2 shadow-[0_12px_32px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.05] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 ${
+                  industriesOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-1 opacity-0"
+                }`}
               >
                 <span className="grid grid-cols-3 gap-1.5 text-[11px] font-medium text-[#d0d6e0]">
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1">
@@ -155,7 +164,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-r border-b border-[#2a2d34] bg-[#131417]"
+                  className="absolute -bottom-1 right-6 h-2 w-2 rotate-45 border-r border-b border-[#2a2d34] bg-[#131417]"
                 />
               </span>
             </span>
@@ -181,20 +190,30 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
               </span>
               <span>Open to opportunities</span>
             </span>
-            <span className="text-[#34343a]">·</span>
+            <span className="text-[#34343a] min-[960px]:hidden">·</span>
+            <a
+              href="/Shubham_Redkar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-baseline gap-1 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2] min-[960px]:hidden"
+            >
+              <DownloadIcon className="h-[13px] w-[13px] translate-y-[2px] text-[#8a8f98]" />
+              <span>Resume</span>
+            </a>
+            <span className="hidden text-[#34343a] min-[960px]:inline">·</span>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
+              className="hidden items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2] min-[960px]:inline-flex"
             >
               <LinkedInInlineIcon className="h-[13.5px] w-[13.5px] translate-y-[2px] text-[#8a8f98]" />
               <span>LinkedIn</span>
             </a>
-            <span className="text-[#34343a]">·</span>
+            <span className="hidden text-[#34343a] min-[960px]:inline">·</span>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2]"
+              className="hidden items-baseline gap-1.5 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2] min-[960px]:inline-flex"
             >
               <MailInlineIcon className="h-[13.5px] w-[13.5px] translate-y-[2px] text-[#8a8f98]" />
               <span>Email</span>
@@ -202,10 +221,10 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
           </div>
         </div>
 
-        {/* Bottom Utility Link Row */}
+        {/* Bottom Utility Link Row (desktop only — mobile uses bottom pill dock) */}
         <div
           style={{ animationDelay: "540ms" }}
-          className="home-reveal mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d]"
+          className="home-reveal mt-6 hidden flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#23252a] pt-5 text-[13.5px] font-medium text-[#62666d] min-[960px]:flex"
         >
           <Link
             href="/about"

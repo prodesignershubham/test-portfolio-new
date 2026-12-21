@@ -28,7 +28,9 @@ export default function Home() {
     };
   }, []);
 
-  // Keyboard navigation across timeline projects
+  const caseStudies = TIMELINE_PROJECTS.filter((p) => p.hasCaseStudy);
+
+  // Keyboard navigation across case studies
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
@@ -39,9 +41,7 @@ export default function Home() {
       }
       if (e.key === "ArrowDown" || e.key === "ArrowRight") {
         e.preventDefault();
-        setActiveIndex((prev) =>
-          Math.min(TIMELINE_PROJECTS.length - 1, prev + 1)
-        );
+        setActiveIndex((prev) => Math.min(caseStudies.length - 1, prev + 1));
       } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
         e.preventDefault();
         setActiveIndex((prev) => Math.max(0, prev - 1));
@@ -49,14 +49,14 @@ export default function Home() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [caseStudies.length]);
 
-  // Smooth desktop wheel / trackpad stepping across the vertical timeline
+  // Smooth desktop wheel / trackpad stepping across the carousel
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       if (window.innerWidth < 960) return;
       const now = Date.now();
-      if (now - wheelLockRef.current < 140) return;
+      if (now - wheelLockRef.current < 160) return;
 
       const delta =
         Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -64,9 +64,7 @@ export default function Home() {
 
       wheelLockRef.current = now;
       if (delta > 0) {
-        setActiveIndex((prev) =>
-          Math.min(TIMELINE_PROJECTS.length - 1, prev + 1)
-        );
+        setActiveIndex((prev) => Math.min(caseStudies.length - 1, prev + 1));
       } else {
         setActiveIndex((prev) => Math.max(0, prev - 1));
       }
@@ -74,7 +72,7 @@ export default function Home() {
 
     window.addEventListener("wheel", handleWheel, { passive: true });
     return () => window.removeEventListener("wheel", handleWheel);
-  }, []);
+  }, [caseStudies.length]);
 
   const handleOpenProject = (project: TimelineProject) => {
     if (
@@ -126,12 +124,8 @@ export default function Home() {
         {/* Column 4: center gap on desktop */}
         <div className="hidden min-[960px]:block" aria-hidden="true" />
 
-        {/* Columns 5-7 (desktop) + Compact Horizontal Strip (< 960px) */}
-        <TimelineStage
-          activeIndex={activeIndex}
-          onChangeIndex={setActiveIndex}
-          onOpenProject={handleOpenProject}
-        />
+        {/* Columns 5-7 (desktop) + Stacked (< 960px): 4 Case Study Cards */}
+        <TimelineStage />
       </div>
 
       {/* Fixed Bottom Pill Dock on compact screens (< 960px) */}

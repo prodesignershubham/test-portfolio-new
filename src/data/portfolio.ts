@@ -87,7 +87,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     year: 2026,
     month: 1, // Feb 2026 (top of 2026)
     dateLabel: "2026",
-    accent: "#5e6ad2",
+    accent: "#9b87f5",
     folderTop: "linear-gradient(180deg, #3c4696 0%, #242959 100%)",
     folderFront: "linear-gradient(180deg, #6b76e6 0%, #4b55be 55%, #37409b 100%)",
     folderGlow: "rgba(94, 106, 210, 0.35)",
@@ -106,7 +106,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     year: 2025,
     month: 7, // Aug 2025
     dateLabel: "Aug 2025",
-    accent: "#4cb782",
+    accent: "#56b6c2",
     folderTop: "linear-gradient(180deg, #216646 0%, #143f2b 100%)",
     folderFront: "linear-gradient(180deg, #52c48c 0%, #379c6b 58%, #25734d 100%)",
     folderGlow: "rgba(76, 183, 130, 0.35)",
@@ -162,7 +162,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     year: 2023,
     month: 5, // Jun 2023
     dateLabel: "2023",
-    accent: "#f2994a",
+    accent: "#e890ad",
     folderTop: "linear-gradient(180deg, #8c4d19 0%, #572e0d 100%)",
     folderFront: "linear-gradient(180deg, #f7a65e 0%, #d97e32 55%, #ad5d1b 100%)",
     folderGlow: "rgba(242, 153, 74, 0.34)",
@@ -182,7 +182,7 @@ export const TIMELINE_PROJECTS: TimelineProject[] = [
     year: 2022,
     month: 6, // Jul 2022
     dateLabel: "2022",
-    accent: "#38bdf8",
+    accent: "#34d399",
     folderTop: "linear-gradient(180deg, #165e82 0%, #0e3b52 100%)",
     folderFront: "linear-gradient(180deg, #56ccf2 0%, #2b9fd4 55%, #1b77a3 100%)",
     folderGlow: "rgba(56, 189, 248, 0.34)",

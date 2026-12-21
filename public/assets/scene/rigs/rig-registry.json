@@ -1,0 +1,185 @@
+{
+  "canvas": { "width": 1024, "height": 576, "coordinateOrigin": "top-left" },
+  "entities": {
+    "character-day": {
+      "cutout": "/assets/scene/rigs/character-day/character-day-cutout.png",
+      "shadow": "/assets/scene/rigs/character-day/character-day-shadow.png",
+      "alpha": "/assets/scene/rigs/character-day/character-day-alpha.png",
+      "bounds": { "x": 422, "y": 152, "w": 152, "h": 218 },
+      "groundAnchor": { "x": 495, "y": 362 },
+      "alphaStatus": "Provisional (requires SAM2/manual edge cleanup on dappled-shadow perimeter)",
+      "parts": [
+        {
+          "id": "legs_pelvis",
+          "layerPath": "/assets/scene/rigs/character-day/layers/legs_pelvis.png",
+          "bounds": { "x": 430, "y": 292, "w": 144, "h": 78 },
+          "pivot": { "x": 495, "y": 345 },
+          "renderOrder": 1,
+          "parent": null,
+          "occlusion": "Occluded at bottom-left by prop_polaroid and bottom-right by prop_tablet; occludes engawa planks",
+          "deformation": { "type": "anchor", "constraints": "Fixed to engawa; subtle vertical squash ±0.5% synced to breathing" }
+        },
+        {
+          "id": "torso",
+          "layerPath": "/assets/scene/rigs/character-day/layers/torso.png",
+          "bounds": { "x": 430, "y": 208, "w": 92, "h": 108 },
+          "pivot": { "x": 476, "y": 308 },
+          "renderOrder": 2,
+          "parent": "legs_pelvis",
+          "occlusion": "Overlaps legs_pelvis at waist; occluded on sides by arm_left and arm_right",
+          "deformation": { "type": "mesh_breathing", "grid": "4x4", "scaleY": [1.0, 1.018], "freqHz": 0.25 }
+        },
+        {
+          "id": "arm_left",
+          "layerPath": "/assets/scene/rigs/character-day/layers/arm_left.png",
+          "bounds": { "x": 424, "y": 228, "w": 76, "h": 128 },
+          "pivot": { "x": 442, "y": 238 },
+          "renderOrder": 3,
+          "parent": "torso",
+          "occlusion": "Rests in front of torso and legs_pelvis",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-2.0, 2.0], "constraints": "Shoulder follow-through with breathing" }
+        },
+        {
+          "id": "arm_right",
+          "layerPath": "/assets/scene/rigs/character-day/layers/arm_right.png",
+          "bounds": { "x": 492, "y": 220, "w": 44, "h": 134 },
+          "pivot": { "x": 506, "y": 232 },
+          "renderOrder": 4,
+          "parent": "torso",
+          "occlusion": "Rests in front of torso and legs_pelvis; hand overlaps arm_left fingertips",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-2.0, 2.0], "constraints": "Shoulder follow-through with breathing" }
+        },
+        {
+          "id": "head_neck",
+          "layerPath": "/assets/scene/rigs/character-day/layers/head_neck.png",
+          "bounds": { "x": 442, "y": 152, "w": 58, "h": 68 },
+          "pivot": { "x": 476, "y": 214 },
+          "renderOrder": 5,
+          "parent": "torso",
+          "occlusion": "Chin slightly overlaps t-shirt collar; background is tatami doorway",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-3.0, 3.0], "constraints": "Slow meditative sway ±3 deg, 0.15 Hz" }
+        }
+      ]
+    },
+    "character-night": {
+      "cutout": "/assets/scene/rigs/character-night/character-night-cutout.png",
+      "shadow": "/assets/scene/rigs/character-night/character-night-shadow.png",
+      "alpha": "/assets/scene/rigs/character-night/character-night-alpha.png",
+      "bounds": { "x": 356, "y": 174, "w": 126, "h": 112 },
+      "groundAnchor": { "x": 394, "y": 278 },
+      "alphaStatus": "Provisional (blanket-to-futon boundary requires manual alpha refinement)",
+      "parts": [
+        {
+          "id": "torso_blanket",
+          "layerPath": "/assets/scene/rigs/character-night/layers/torso_blanket.png",
+          "bounds": { "x": 356, "y": 188, "w": 76, "h": 98 },
+          "pivot": { "x": 394, "y": 242 },
+          "renderOrder": 1,
+          "parent": null,
+          "occlusion": "Occluded on bottom-right by cat-night and futon edge",
+          "deformation": { "type": "mesh_breathing", "grid": "4x4", "scaleY": [1.0, 1.022], "freqHz": 0.18 }
+        },
+        {
+          "id": "arm_sleeping",
+          "layerPath": "/assets/scene/rigs/character-night/layers/arm_sleeping.png",
+          "bounds": { "x": 394, "y": 202, "w": 50, "h": 42 },
+          "pivot": { "x": 406, "y": 214 },
+          "renderOrder": 2,
+          "parent": "torso_blanket",
+          "occlusion": "Rests over pillow edge; occluded at elbow by torso_blanket",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-1.0, 1.0], "constraints": "Micro-shift with chest rise" }
+        },
+        {
+          "id": "head_sleeping",
+          "layerPath": "/assets/scene/rigs/character-night/layers/head_sleeping.png",
+          "bounds": { "x": 398, "y": 176, "w": 50, "h": 50 },
+          "pivot": { "x": 416, "y": 206 },
+          "renderOrder": 3,
+          "parent": "torso_blanket",
+          "occlusion": "Rests on pillow; left cheek occluded by pillow",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-1.5, 1.5], "constraints": "Subtle breathing nod" }
+        }
+      ]
+    },
+    "cat-day": {
+      "cutout": "/assets/scene/rigs/cat-day/cat-day-cutout.png",
+      "shadow": "/assets/scene/rigs/cat-day/cat-day-shadow.png",
+      "alpha": "/assets/scene/rigs/cat-day/cat-day-alpha.png",
+      "bounds": { "x": 562, "y": 236, "w": 64, "h": 100 },
+      "groundAnchor": { "x": 600, "y": 334 },
+      "alphaStatus": "Provisional (requires manual edge cleanup around sunlit planks & foliage)",
+      "parts": [
+        {
+          "id": "body_paws",
+          "layerPath": "/assets/scene/rigs/cat-day/layers/body_paws.png",
+          "bounds": { "x": 580, "y": 286, "w": 42, "h": 50 },
+          "pivot": { "x": 600, "y": 328 },
+          "renderOrder": 1,
+          "parent": null,
+          "occlusion": "Seated on engawa; occluded at neck by head_hoodie",
+          "deformation": { "type": "squash_stretch", "scaleY": [0.985, 1.02], "constraints": "Idle breathing + click bounce" }
+        },
+        {
+          "id": "tail",
+          "layerPath": "/assets/scene/rigs/cat-day/layers/tail.png",
+          "bounds": { "x": 606, "y": 314, "w": 20, "h": 22 },
+          "pivot": { "x": 612, "y": 326 },
+          "renderOrder": 2,
+          "parent": "body_paws",
+          "occlusion": "Tucked behind right haunch",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-10.0, 12.0], "constraints": "Gentle wag; wide wag requires full external tail sprite" }
+        },
+        {
+          "id": "head_hoodie",
+          "layerPath": "/assets/scene/rigs/cat-day/layers/head_hoodie.png",
+          "bounds": { "x": 568, "y": 246, "w": 58, "h": 52 },
+          "pivot": { "x": 598, "y": 290 },
+          "renderOrder": 3,
+          "parent": "body_paws",
+          "occlusion": "Overlaps body_paws collar",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-6.0, 6.0], "constraints": "Curious head tilt on hover/click" }
+        },
+        {
+          "id": "dorsal_fin",
+          "layerPath": "/assets/scene/rigs/cat-day/layers/dorsal_fin.png",
+          "bounds": { "x": 596, "y": 236, "w": 20, "h": 18 },
+          "pivot": { "x": 604, "y": 250 },
+          "renderOrder": 4,
+          "parent": "head_hoodie",
+          "occlusion": "Attached to top of shark hood",
+          "deformation": { "type": "secondary_spring", "rotationDeg": [-8.0, 8.0], "constraints": "Follow-through wobble on head movement" }
+        }
+      ]
+    },
+    "cat-night": {
+      "cutout": "/assets/scene/rigs/cat-night/cat-night-cutout.png",
+      "shadow": "/assets/scene/rigs/cat-night/cat-night-shadow.png",
+      "alpha": "/assets/scene/rigs/cat-night/cat-night-alpha.png",
+      "bounds": { "x": 412, "y": 236, "w": 66, "h": 46 },
+      "groundAnchor": { "x": 444, "y": 276 },
+      "alphaStatus": "Clean (pillow edge trimmed; minor tatami mat edge smoothing optional)",
+      "parts": [
+        {
+          "id": "body_tail_curled",
+          "layerPath": "/assets/scene/rigs/cat-night/layers/body_tail_curled.png",
+          "bounds": { "x": 436, "y": 248, "w": 42, "h": 34 },
+          "pivot": { "x": 454, "y": 266 },
+          "renderOrder": 1,
+          "parent": null,
+          "occlusion": "Curled in front of futon edge",
+          "deformation": { "type": "mesh_breathing", "grid": "3x3", "scaleY": [1.0, 1.03], "freqHz": 0.22 }
+        },
+        {
+          "id": "head_hoodie_sleeping",
+          "layerPath": "/assets/scene/rigs/cat-night/layers/head_hoodie_sleeping.png",
+          "bounds": { "x": 412, "y": 236, "w": 36, "h": 42 },
+          "pivot": { "x": 432, "y": 262 },
+          "renderOrder": 2,
+          "parent": "body_tail_curled",
+          "occlusion": "Rests on front paws",
+          "deformation": { "type": "bone_rotation", "rotationDeg": [-2.0, 2.0], "constraints": "Sleeping breathing nod" }
+        }
+      ]
+    }
+  }
+}

@@ -128,16 +128,25 @@ export default function AboutPage() {
               I’ve spent most of my life trying to figure out how things work.
               My career, ironically, took a little longer. 🙃
             </p>
-            <div className="group relative overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011] pt-0">
+            <div
+              tabIndex={0}
+              className="group relative overflow-hidden rounded-xl border border-[#23252a] bg-[#0f1011] pt-0 outline-none"
+            >
               <video
                 src="/about/clip.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="max-h-[340px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                className="max-h-[340px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] group-focus:scale-[1.02]"
               />
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center opacity-0 transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100">
+              <div className="pointer-events-none absolute top-2.5 right-2.5 opacity-90 transition-opacity duration-200 group-hover:opacity-0 group-focus:opacity-0">
+                <span className="rounded-full border border-white/15 bg-[#08090a]/80 px-2.5 py-1 font-mono text-[10.5px] text-[#f7f8f8] backdrop-blur-md">
+                  <span className="hidden sm:inline">yes, put your cursor here 👀</span>
+                  <span className="sm:hidden">tap for lore 👀</span>
+                </span>
+              </div>
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-1 justify-center opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
                 <span className="rounded-full border border-[#34343a] bg-[#08090a]/90 px-3.5 py-1.5 text-[12.5px] font-medium text-[#f7f8f8] shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
                   still figuring it out lol xD 🙃
                 </span>
@@ -202,13 +211,21 @@ export default function AboutPage() {
           {/* Early Plans & Getting Into Design */}
           <ScrollReveal>
           <section className="space-y-4">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-[#62666d] uppercase">
-              Growing up · Career plans
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="font-mono text-[11px] font-semibold tracking-wider text-[#62666d] uppercase">
+                Growing up · Career plans
+              </p>
+              <span className="font-mono text-[10.5px] text-[#8b95ff]">
+                go on, poke one ↓
+              </span>
+            </div>
             <div className="grid grid-cols-3 gap-2.5">
               {/* Card 1: Left annotation */}
-              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
-                <div className="pointer-events-none absolute -top-11 -left-3 z-20 flex -rotate-6 flex-col items-start opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+              <div
+                tabIndex={0}
+                className="group relative cursor-pointer rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors outline-none hover:border-[#34343a] focus:border-[#34343a]"
+              >
+                <div className="pointer-events-none absolute -top-11 -left-3 z-20 flex -rotate-6 flex-col items-start opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus:-translate-y-0.5 group-focus:opacity-100">
                   <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#f2c94c] shadow-lg">
                     age 8: watched too many movies
                   </span>
@@ -234,8 +251,11 @@ export default function AboutPage() {
               </div>
 
               {/* Card 2: Top-center annotation */}
-              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
-                <div className="pointer-events-none absolute -top-12 left-1/2 z-20 flex -translate-x-1/2 rotate-2 flex-col items-center opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+              <div
+                tabIndex={0}
+                className="group relative cursor-pointer rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors outline-none hover:border-[#34343a] focus:border-[#34343a]"
+              >
+                <div className="pointer-events-none absolute -top-12 left-1/2 z-20 flex -translate-x-1/2 rotate-2 flex-col items-center opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus:-translate-y-0.5 group-focus:opacity-100">
                   <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#a78bfa] shadow-lg">
                     age 14: thought I had rhythm
                   </span>
@@ -261,8 +281,11 @@ export default function AboutPage() {
               </div>
 
               {/* Card 3: Right annotation */}
-              <div className="group relative rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors hover:border-[#34343a]">
-                <div className="pointer-events-none absolute -top-11 -right-3 z-20 flex rotate-6 flex-col items-end opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+              <div
+                tabIndex={0}
+                className="group relative cursor-pointer rounded-xl border border-[#23252a] bg-[#0f1011] p-3.5 text-center transition-colors outline-none hover:border-[#34343a] focus:border-[#34343a]"
+              >
+                <div className="pointer-events-none absolute -top-11 -right-3 z-20 flex rotate-6 flex-col items-end opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus:-translate-y-0.5 group-focus:opacity-100">
                   <span className="whitespace-nowrap rounded-md border border-[#2a2d34] bg-[#141518] px-2 py-0.5 font-mono text-[10.5px] text-[#4cb782] shadow-lg">
                     age 17: just liked taking things apart
                   </span>
@@ -368,13 +391,20 @@ export default function AboutPage() {
                 You’ve probably noticed. 🧠{" "}
                 <span className="text-[#d0d6e0]">
                   In another universe, I’m probably a{" "}
-                  <span className="group relative inline-block">
-                    <span className="cursor-default text-[#f7f8f8] underline decoration-[#5e6ad2] decoration-dotted underline-offset-4">
-                      psychologist
+                  <span
+                    tabIndex={0}
+                    className="group relative inline-block outline-none"
+                  >
+                    <span className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8b95ff]/65 bg-[#5e6ad2]/20 px-2 py-0.5 font-semibold text-white shadow-[0_0_16px_rgba(94,106,210,0.22)] transition-all duration-200 group-hover:border-[#a5adff] group-hover:bg-[#5e6ad2]/35 group-focus:border-[#a5adff] group-focus:bg-[#5e6ad2]/35">
+                      <span>psychologist</span>
+                      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a5adff] opacity-75" />
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#a5adff]" />
+                      </span>
                     </span>
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-[190px] -translate-x-1/2 translate-y-1 overflow-hidden rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-1.5 text-center opacity-0 shadow-[0_14px_32px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                      className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-[190px] -translate-x-1/2 translate-y-1 overflow-hidden rounded-xl border border-[#2a2d34] bg-[#131417]/95 p-1.5 text-center opacity-0 shadow-[0_14px_32px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100"
                     >
                       <img
                         src="https://media.giphy.com/media/12XMGIWtrHBl5e/giphy.gif"
