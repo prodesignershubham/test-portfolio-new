@@ -576,7 +576,7 @@ export default function AboutPage() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="/Shubham_Redkar_Resume.pdf"
+                href="/Shubham_Redkar_Product_Designer.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="linear-pill inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-[#d0d6e0] hover:text-[#f7f8f8]"

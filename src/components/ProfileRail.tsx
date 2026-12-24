@@ -192,7 +192,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
             </span>
             <span className="text-[#34343a] min-[960px]:hidden">·</span>
             <a
-              href="/Shubham_Redkar_Resume.pdf"
+              href="/Shubham_Redkar_Product_Designer.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-baseline gap-1 text-[#d0d6e0] underline decoration-[#34343a] underline-offset-4 transition-colors hover:text-[#f7f8f8] hover:decoration-[#5e6ad2] min-[960px]:hidden"
@@ -234,7 +234,7 @@ export function ProfileRail({ onUpcomingNav }: ProfileRailProps) {
           </Link>
 
           <a
-            href="/Shubham_Redkar_Resume.pdf"
+            href="/Shubham_Redkar_Product_Designer.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex cursor-pointer items-center gap-1.5 text-[#8a8f98] transition-colors hover:text-[#f7f8f8]"
