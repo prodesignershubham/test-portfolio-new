@@ -117,14 +117,15 @@ export function TimelineStage() {
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartYRef.current = e.clientY;
     movedRef.current = false;
-    setIsDragging(true);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging || dragStartYRef.current === null) return;
+    if (dragStartYRef.current === null) return;
     const dy = e.clientY - dragStartYRef.current;
-    if (Math.abs(dy) > 8) {
+    if (!movedRef.current) {
+      if (Math.abs(dy) <= 10) return;
       movedRef.current = true;
+      setIsDragging(true);
       if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.setPointerCapture(e.pointerId);
       }
@@ -133,15 +134,17 @@ export function TimelineStage() {
   };
 
   const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
+    if (dragStartYRef.current === null) return;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    const threshold = 48;
-    if (dragPx <= -threshold) {
-      stepBy(1);
-    } else if (dragPx >= threshold) {
-      stepBy(-1);
+    if (movedRef.current) {
+      const threshold = 48;
+      if (dragPx <= -threshold) {
+        stepBy(1);
+      } else if (dragPx >= threshold) {
+        stepBy(-1);
+      }
     }
     dragStartYRef.current = null;
     setIsDragging(false);
